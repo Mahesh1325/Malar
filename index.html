@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Malar · மலர் — Fresh flowers &amp; bouquets</title>
+<meta name="description" content="Explore Malar’s flower collection, from hand-tied bouquets to fragrant jasmine strings and wedding garlands.">
+<meta name="theme-color" content="#fffcf9">
+<link rel="icon" href="bloom.svg">
+<link rel="stylesheet" href="styles.css">
+<script defer src="shop.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<button class="icon mobile" data-act="menu" aria-label="Menu" id="hamburger"></button>
+<a class="brand" href="#" aria-label="Malar"><img src="malar.svg" alt="Malar · மலர்" width="142" height="42"></a>
+<nav id="nav"></nav>
+<div class="actions" id="actions"></div>
+</div></header>
+<main>
+<section class="hero">
+<picture><source media="(max-width:680px)" srcset="mobile.webp"><img src="bouquet.webp" alt="" fetchpriority="high"></picture>
+<div class="wrap"><div id="intro"></div></div>
+</section>
+<section id="categories" class="wrap"></section>
+<section id="shop" class="wrap"></section>
+</main>
+<footer><div class="wrap"><a href="#"><img width="114" src="malar.svg" alt="Malar · மலர்"></a><span id="note"></span><button data-act="prices" id="rates"></button></div></footer>
+<div id="dock"></div>
+<dialog id="panel" aria-labelledby="title"></dialog>
+<div id="toast" role="status"></div>
+</body></html>

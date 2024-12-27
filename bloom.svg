@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54" role="img" aria-label="Malar">
+<style>@media(prefers-reduced-motion:no-preference){.b{animation:bloom 1s ease-out;transform-origin:27px 27px}@keyframes bloom{0%{transform:scale(.35) rotate(-80deg)}75%{transform:scale(1.05) rotate(3deg)}100%{transform:scale(1)}}}</style>
+<g class="b" fill="#b62d56">
+<path id="p" d="M27 23C25 17 16 9 23 3Q27 0 31 3C38 9 29 17 27 23Z"/>
+<use href="#p" transform="rotate(45 27 27)"/><use href="#p" transform="rotate(90 27 27)"/><use href="#p" transform="rotate(135 27 27)"/><use href="#p" transform="rotate(180 27 27)"/><use href="#p" transform="rotate(225 27 27)"/><use href="#p" transform="rotate(270 27 27)"/><use href="#p" transform="rotate(315 27 27)"/><circle cx="27" cy="27" r="2.8" fill="#842143"/></g>
+</svg>

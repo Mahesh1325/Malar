@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 54" role="img" aria-label="Malar">
+<style>@media(prefers-reduced-motion:no-preference){.b{animation:bloom 1s ease-out;transform-origin:27px 27px}@keyframes bloom{0%{transform:scale(.35) rotate(-80deg)}75%{transform:scale(1.05) rotate(3deg)}100%{transform:scale(1)}}}</style>
+<g class="b" fill="#b62d56">
+<path id="p" d="M27 23C25 17 16 9 23 3Q27 0 31 3C38 9 29 17 27 23Z"/>
+<use href="#p" transform="rotate(45 27 27)"/><use href="#p" transform="rotate(90 27 27)"/><use href="#p" transform="rotate(135 27 27)"/><use href="#p" transform="rotate(180 27 27)"/><use href="#p" transform="rotate(225 27 27)"/><use href="#p" transform="rotate(270 27 27)"/><use href="#p" transform="rotate(315 27 27)"/><circle cx="27" cy="27" r="2.8" fill="#842143"/></g>
+<g fill="#65132d">
+<path d="M57 44v-1q3.2-.3 3.2-3.3V24q0-3-3.2-3v-1l8.6-2v4.6c5.3-6.8 13.2-5.8 15.1.4 5.5-7.7 15.8-6.5 15.8 3.1v13.5q0 3 3.2 3.4v1H88v-1q3-.4 3-3.4V27c0-7-5.1-8-10-2.2v14.8q0 3 3 3.4v1H72v-1q3.4-.3 3.4-3.4V27c0-7-5.2-8-9.7-2.5v15.1q0 3 3.2 3.4v1Z"/>
+<path id="a" fill-rule="evenodd" d="M116 41.1c-7.1 7-15.8 3.1-15.8-3 0-5.7 5.7-7.5 15.5-10v-1c0-10-9.1-8.9-9.1-5.3 0 1.1 1 1.8 1 3a2.9 2.9 0 0 1-5.8-.3c0-6.5 19.4-11.9 19.4 1.7v13.3c0 2.6 1.7 3 3.5 1.4l.6.9c-2.5 3.7-8 4.1-9.3-.7Zm-.3-1.8v-9.6c-7.2 2-9.8 4.2-9.8 7.7 0 5.6 6.1 6 9.8 1.9Z"/>
+<path d="M125 44v-1q3.4-.3 3.4-3.5V13q0-3-3.4-3V9l9-2v32.5q0 3 3.3 3.5v1Z"/>
+<use href="#a" x="38"/>
+<path d="M163 44v-1q3.3-.3 3.3-3.5V24q0-3-3.3-3v-1l8.7-2v6.6c2-4 4.8-6.4 8-6.4 5.6 0 5.1 7.3.8 7.3-3.3 0-2.6-3.3-4.4-3.3-1.5 0-3.4 2.8-4.2 5v12.3q0 3 4.3 3.5v1Z"/>
+</g></svg>
