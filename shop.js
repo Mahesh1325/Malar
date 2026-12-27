@@ -83,7 +83,9 @@ function openPanel(title,body){
 function list(ids){return ids.map(i=>btn('detail:'+i,photo(i)+'<span class="grow">'+nameOf(i)+'<small>'+unit(i)+'</small></span>'+money(data[i][2]),'line')).join('')}
 function step(i,n,type){return '<div class="counter">'+ib(type+'minus:'+i,'minus',t('Decrease','குறைக்க')+' '+nameOf(i))+'<span>'+n+'</span>'+ib(type+'plus:'+i,'plus',t('Increase','சேர்க்க')+' '+nameOf(i))+'</div>'}
 function detail(i){
- openPanel(nameOf(i),photo(i)+'<p>'+data[i][6+Number(ta)]+'</p><div class="price"><div><b>'+money(data[i][2])+'</b> / '+unit(i)+'</div>'+ib('save:'+i,'heart',(saved.includes(i)?t('Unsave ','நீக்கு '):t('Save ','சேமி '))+nameOf(i),'saveDetail '+(saved.includes(i)?'loved':''))+'</div><div class="price">'+step(i,qty,'q')+'<b>'+money(data[i][2]*qty)+'</b></div>'+btn('buy:'+i,t('Add to bag','கூடையில் சேர்'),'primary'))
+ const productImage = '<div class="product-photo">' + photo(i) +
+   '<span class="product-seal" aria-hidden="true"></span></div>'
+ openPanel(nameOf(i),productImage+'<p>'+data[i][6+Number(ta)]+'</p><div class="price"><div><b>'+money(data[i][2])+'</b> / '+unit(i)+'</div>'+ib('save:'+i,'heart',(saved.includes(i)?t('Unsave ','நீக்கு '):t('Save ','சேமி '))+nameOf(i),'saveDetail '+(saved.includes(i)?'loved':''))+'</div><div class="price">'+step(i,qty,'q')+'<b>'+money(data[i][2]*qty)+'</b></div>'+btn('buy:'+i,t('Add to bag','கூடையில் சேர்'),'primary'))
 }
 function showBag(){
  const rows=Object.keys(bag).map(i=>'<div class="line" data-bag-item="'+i+'">'+photo(i)+'<div class="grow">'+nameOf(i)+'<small>'+money(data[i][2]*bag[i])+' · '+bag[i]+' × '+unit(i)+'</small></div>'+step(i,bag[i],'b')+'</div>').join('')
@@ -141,7 +143,11 @@ function action(a, trigger){
   return
  }
  case 'detail':qty=1;return detail(i)
- case 'qminus':case 'qplus':qty=Math.max(1,qty+(key=='qplus'?1:-1));return detail(i)
+ case 'qminus':case 'qplus':
+  qty = Math.max(1, qty + (key === 'qplus' ? 1 : -1))
+  panel.querySelector('.counter span').textContent = qty
+  panel.querySelector('.counter + b').textContent = money(data[i][2] * qty)
+  return
  case 'add':case 'buy': {
   const photo = trigger.closest('.card, .inside')?.querySelector('.photo')
   bag[i] = (bag[i] || 0) + (key === 'buy' ? qty : 1)

@@ -1,30 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54" role="img" aria-label="Malar">
-  <defs>
-    <linearGradient id="silk" x2="0" y2="1">
-      <stop stop-color="#aa3456"/>
-      <stop offset="1" stop-color="#65132d"/>
-    </linearGradient>
-    <path id="petal" d="M27 23C25 17 16 9 23 3Q27 0 31 3C38 9 29 17 27 23Z"/>
-  </defs>
-  <style>
-    @media (prefers-reduced-motion: no-preference) {
-      .crown { transform-origin: 27px 27px; animation: turn .78s cubic-bezier(.2,.7,.25,1) both }
-      .petal { transform-origin: 27px 27px; animation: open var(--speed) var(--delay) cubic-bezier(.19,.7,.25,1) both }
-      .bud { animation: soften .68s ease-out both }
-      @keyframes turn { from { transform: rotate(-44deg) } to { transform: rotate(0) } }
-      @keyframes open { from { opacity: .25; transform: scale(.16,.08) rotate(var(--lean)) } to { opacity: 1; transform: scale(1) rotate(0) } }
-      @keyframes soften { from { r: 6px } to { r: 2.8px } }
-    }
-  </style>
-  <g class="crown" fill="url(#silk)">
-    <g transform="rotate(0 27 27)"><use class="petal" href="#petal" style="--speed:650ms;--delay:0ms;--lean:-12deg"/></g>
-    <g transform="rotate(45 27 27)"><use class="petal" href="#petal" style="--speed:705ms;--delay:85ms;--lean:16deg"/></g>
-    <g transform="rotate(90 27 27)"><use class="petal" href="#petal" style="--speed:640ms;--delay:35ms;--lean:-12deg"/></g>
-    <g transform="rotate(135 27 27)"><use class="petal" href="#petal" style="--speed:680ms;--delay:125ms;--lean:16deg"/></g>
-    <g transform="rotate(180 27 27)"><use class="petal" href="#petal" style="--speed:650ms;--delay:65ms;--lean:-12deg"/></g>
-    <g transform="rotate(225 27 27)"><use class="petal" href="#petal" style="--speed:705ms;--delay:105ms;--lean:16deg"/></g>
-    <g transform="rotate(270 27 27)"><use class="petal" href="#petal" style="--speed:640ms;--delay:25ms;--lean:-12deg"/></g>
-    <g transform="rotate(315 27 27)"><use class="petal" href="#petal" style="--speed:680ms;--delay:145ms;--lean:16deg"/></g>
-  </g>
-  <circle class="bud" cx="27" cy="27" r="2.8" fill="#65132d"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-label="Malar Traders">
+  <title>Malar Traders</title>
+  <g transform="translate(110 110)"><g>
+    <path fill="#FF6357" transform="rotate(0)" d="M-4 -10C-24 -18 -42 -41 -38 -65C-36 -85 -19 -99 2 -99C20 -99 37 -90 45 -76C47 -73 46 -71 43 -70C18 -62 3 -38 1 -14Q1 -8 -4 -10Z"/>
+    <path fill="#F72F56" transform="rotate(72)" d="M-4 -10C-24 -18 -42 -41 -38 -65C-36 -85 -19 -99 2 -99C20 -99 37 -90 45 -76C47 -73 46 -71 43 -70C18 -62 3 -38 1 -14Q1 -8 -4 -10Z"/>
+    <path fill="#D91653" transform="rotate(144)" d="M-4 -10C-24 -18 -42 -41 -38 -65C-36 -85 -19 -99 2 -99C20 -99 37 -90 45 -76C47 -73 46 -71 43 -70C18 -62 3 -38 1 -14Q1 -8 -4 -10Z"/>
+    <path fill="#B90B50" transform="rotate(216)" d="M-4 -10C-24 -18 -42 -41 -38 -65C-36 -85 -19 -99 2 -99C20 -99 37 -90 45 -76C47 -73 46 -71 43 -70C18 -62 3 -38 1 -14Q1 -8 -4 -10Z"/>
+    <path fill="#E3254E" transform="rotate(288)" d="M-4 -10C-24 -18 -42 -41 -38 -65C-36 -85 -19 -99 2 -99C20 -99 37 -90 45 -76C47 -73 46 -71 43 -70C18 -62 3 -38 1 -14Q1 -8 -4 -10Z"/>
+  </g></g>
 </svg>

@@ -23,17 +23,9 @@
   filter: blur(5px);
   transform: translateY(8px);
 }
-.flower-mark { grid-area: 1 / 1; width: 72px; height: 72px; }
-.flower-wordmark {
-  width: 104px;
-  overflow: hidden;
-  animation: wordmark-in 660ms var(--ease) 130ms both;
-}
-.flower-wordmark img { max-width: none; transform: translateX(-44px); }
+.flower-mark { grid-area: 1 / 1; width: 78px; height: 78px; }
+.flower-wordmark { animation: wordmark-in 660ms var(--ease) 130ms both; }
 
-.brand > svg { width: clamp(116px, 10.4vw, 153px); height: auto; }
-.brand-flower { transform-origin: 27px 27px; transition: transform var(--component) var(--ease); }
-.brand:hover .brand-flower, .brand:focus-visible .brand-flower { transform: rotate(32deg); }
 .hero picture { overflow: hidden; }
 .hero picture img { width: 100%; height: 100%; }
 .hero-enter picture { animation: bouquet-in var(--hero-motion) var(--ease) both; }
@@ -100,27 +92,34 @@ dialog[open]::backdrop { opacity: 1; }
 @keyframes light-shift { 0%, 100% { opacity: 1; } 50% { opacity: .86; } }
 
 @media (max-width: 680px) {
-  .brand > svg { width: 108px; }
   dialog { translate: 0 45px; }
   @starting-style { dialog[open] { translate: 0 45px; } }
 }
-@media (max-width: 370px) { .brand > svg { width: 87px; } }
+
 @media (prefers-reduced-motion: reduce) {
   .flower-intro, .intro-pending .flower-intro, .petal-canvas, .motion-decoration { display: none; }
-  .brand:hover .brand-flower, .brand:focus-visible .brand-flower { transform: none; }
+
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .flower-mark .crown { transform-origin: 27px 27px; animation: intro-turn 780ms var(--ease) both; }
-  .flower-mark .petal { transform-origin: 27px 27px; animation: intro-open var(--speed) var(--delay) var(--ease) both; }
-  .flower-mark .bud { animation: intro-bud 680ms var(--ease) both; }
+  .intro-pending .flower-mark, .confirmation-flower {
+    animation: flower-turn 820ms cubic-bezier(.25,.55,.25,1) both;
+  }
+  .intro-pending .flower-mark use {
+    transform-origin: center;
+    animation: unfold 430ms var(--ease) var(--delay) both;
+  }
+  .hero.is-loading::before { animation: brand-turn 1.5s linear infinite; }
+  .product-seal::before {
+    animation: brand-turn 3.6s cubic-bezier(.3,.1,.25,1) 200ms both;
+  }
 }
-@keyframes intro-turn {
-  from { transform: rotate(-44deg); }
-  to { transform: rotate(0); }
+@keyframes flower-turn {
+  from { transform: rotate(-360deg) scale(.18); }
+  to { transform: rotate(0) scale(1); }
 }
-@keyframes intro-open {
-  from { opacity: .25; transform: scale(.16,.08) rotate(var(--lean)); }
-  to { opacity: 1; transform: scale(1) rotate(0); }
+@keyframes brand-turn { to { transform: rotate(360deg); } }
+@keyframes unfold {
+  from { transform: scale(.25, .08) rotate(-24deg); }
+  to { transform: scale(1) rotate(0); }
 }
-@keyframes intro-bud { from { r: 6px; } to { r: 2.8px; } }
