@@ -5,28 +5,84 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Malar · மலர் — Fresh flowers &amp; bouquets</title>
 <meta name="description" content="Explore Malar’s flower collection, from hand-tied bouquets to fragrant jasmine strings and wedding garlands.">
-<meta name="theme-color" content="#fffcf9">
+<meta name="theme-color" content="#fffcfa">
 <link rel="icon" href="bloom.svg">
+<link rel="preload" as="image" fetchpriority="high" media="(max-width:680px)" imagesrcset="assets/images/mobile-480.webp 480w, assets/images/mobile-780.webp 780w, assets/images/mobile.webp 1122w" imagesizes="100vw">
+<link rel="preload" as="image" fetchpriority="high" media="(min-width:681px)" imagesrcset="assets/images/bouquet-1440.webp 1440w, assets/images/bouquet.webp 2021w" imagesizes="100vw">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="animations.css">
+<script>
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    try {
+      if (!sessionStorage.getItem('malar-intro')) {
+        document.documentElement.classList.add('intro-pending');
+        sessionStorage.setItem('malar-intro', '1');
+        window.setTimeout(() => document.documentElement.classList.remove('intro-pending'), 1400);
+      }
+    } catch {}
+  }
+</script>
 <script defer src="shop.js"></script>
+<script defer src="animations.js"></script>
 </head>
 <body>
+<div class="flower-intro" aria-hidden="true">
+  <div class="flower-intro-art">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54" class="flower-mark" aria-hidden="true" width="72" height="72">
+  <defs>
+    <linearGradient id="silk" x2="0" y2="1">
+      <stop stop-color="#aa3456"/>
+      <stop offset="1" stop-color="#65132d"/>
+    </linearGradient>
+    <path id="petal" d="M27 23C25 17 16 9 23 3Q27 0 31 3C38 9 29 17 27 23Z"/>
+  </defs>
+  <g class="crown" fill="url(#silk)">
+    <g transform="rotate(0 27 27)"><use class="petal" href="#petal" style="--speed:650ms;--delay:0ms;--lean:-12deg"/></g>
+    <g transform="rotate(45 27 27)"><use class="petal" href="#petal" style="--speed:705ms;--delay:85ms;--lean:16deg"/></g>
+    <g transform="rotate(90 27 27)"><use class="petal" href="#petal" style="--speed:640ms;--delay:35ms;--lean:-12deg"/></g>
+    <g transform="rotate(135 27 27)"><use class="petal" href="#petal" style="--speed:680ms;--delay:125ms;--lean:16deg"/></g>
+    <g transform="rotate(180 27 27)"><use class="petal" href="#petal" style="--speed:650ms;--delay:65ms;--lean:-12deg"/></g>
+    <g transform="rotate(225 27 27)"><use class="petal" href="#petal" style="--speed:705ms;--delay:105ms;--lean:16deg"/></g>
+    <g transform="rotate(270 27 27)"><use class="petal" href="#petal" style="--speed:640ms;--delay:25ms;--lean:-12deg"/></g>
+    <g transform="rotate(315 27 27)"><use class="petal" href="#petal" style="--speed:680ms;--delay:145ms;--lean:16deg"/></g>
+  </g>
+  <circle class="bud" cx="27" cy="27" r="2.8" fill="#65132d"/>
+</svg>
+    <span class="flower-wordmark"><img src="malar.svg" width="148" height="43" alt=""></span>
+  </div>
+</div>
 <header><div class="wrap top">
 <button class="icon mobile" data-act="menu" aria-label="Menu" id="hamburger"></button>
-<a class="brand" href="#" aria-label="Malar"><img src="malar.svg" alt="Malar · மலர்" width="142" height="42"></a>
+<a class="brand" href="#" aria-label="Malar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 54" aria-hidden="true" width="142" height="42">
+
+<g class="brand-flower" fill="#b62d56">
+<path id="p" d="M27 23C25 17 16 9 23 3Q27 0 31 3C38 9 29 17 27 23Z"/>
+<use href="#p" transform="rotate(45 27 27)"/><use href="#p" transform="rotate(90 27 27)"/><use href="#p" transform="rotate(135 27 27)"/><use href="#p" transform="rotate(180 27 27)"/><use href="#p" transform="rotate(225 27 27)"/><use href="#p" transform="rotate(270 27 27)"/><use href="#p" transform="rotate(315 27 27)"/><circle cx="27" cy="27" r="2.8" fill="#842143"/></g>
+<g fill="#65132d">
+<path d="M57 44v-1q3.2-.3 3.2-3.3V24q0-3-3.2-3v-1l8.6-2v4.6c5.3-6.8 13.2-5.8 15.1.4 5.5-7.7 15.8-6.5 15.8 3.1v13.5q0 3 3.2 3.4v1H88v-1q3-.4 3-3.4V27c0-7-5.1-8-10-2.2v14.8q0 3 3 3.4v1H72v-1q3.4-.3 3.4-3.4V27c0-7-5.2-8-9.7-2.5v15.1q0 3 3.2 3.4v1Z"/>
+<path id="a" fill-rule="evenodd" d="M116 41.1c-7.1 7-15.8 3.1-15.8-3 0-5.7 5.7-7.5 15.5-10v-1c0-10-9.1-8.9-9.1-5.3 0 1.1 1 1.8 1 3a2.9 2.9 0 0 1-5.8-.3c0-6.5 19.4-11.9 19.4 1.7v13.3c0 2.6 1.7 3 3.5 1.4l.6.9c-2.5 3.7-8 4.1-9.3-.7Zm-.3-1.8v-9.6c-7.2 2-9.8 4.2-9.8 7.7 0 5.6 6.1 6 9.8 1.9Z"/>
+<path d="M125 44v-1q3.4-.3 3.4-3.5V13q0-3-3.4-3V9l9-2v32.5q0 3 3.3 3.5v1Z"/>
+<use href="#a" x="38"/>
+<path d="M163 44v-1q3.3-.3 3.3-3.5V24q0-3-3.3-3v-1l8.7-2v6.6c2-4 4.8-6.4 8-6.4 5.6 0 5.1 7.3.8 7.3-3.3 0-2.6-3.3-4.4-3.3-1.5 0-3.4 2.8-4.2 5v12.3q0 3 4.3 3.5v1Z"/>
+</g></svg></a>
 <nav id="nav"></nav>
 <div class="actions" id="actions"></div>
 </div></header>
 <main>
 <section class="hero">
-<picture><source media="(max-width:680px)" srcset="mobile.webp"><img src="bouquet.webp" alt="" fetchpriority="high"></picture>
+<picture>
+  <source media="(max-width:680px)" srcset="assets/images/mobile-480.webp 480w, assets/images/mobile-780.webp 780w, assets/images/mobile.webp 1122w" sizes="100vw">
+  <img src="assets/images/bouquet.webp" srcset="assets/images/bouquet-1440.webp 1440w, assets/images/bouquet.webp 2021w" sizes="100vw" width="2021" height="778" alt="" fetchpriority="high">
+</picture>
+<canvas class="petal-canvas" aria-hidden="true"></canvas>
 <div class="wrap"><div id="intro"></div></div>
 </section>
 <section id="categories" class="wrap"></section>
 <section id="shop" class="wrap"></section>
 </main>
 <footer><div class="wrap"><a href="#"><img width="114" src="malar.svg" alt="Malar · மலர்"></a><span id="note"></span><button data-act="prices" id="rates"></button></div></footer>
-<div id="dock"></div>
+<nav id="dock" aria-label="Shop navigation"></nav>
 <dialog id="panel" aria-labelledby="title"></dialog>
 <div id="toast" role="status"></div>
 </body></html>

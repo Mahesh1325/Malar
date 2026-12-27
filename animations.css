@@ -1,0 +1,126 @@
+.flower-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  display: none;
+  place-items: center;
+  background: var(--paper);
+  pointer-events: none;
+}
+
+.intro-pending .flower-intro { display: grid; }
+.intro-pending.intro-release .flower-intro { animation: veil-out 820ms var(--ease) both; }
+.flower-intro-art { display: grid; justify-items: center; gap: 14px; }
+.flower-mark { position: relative; z-index: 1; }
+.flower-intro-art::before {
+  content: "";
+  grid-area: 1 / 1;
+  align-self: end;
+  width: 54px;
+  height: 12px;
+  border-radius: 50%;
+  background: #65132d20;
+  filter: blur(5px);
+  transform: translateY(8px);
+}
+.flower-mark { grid-area: 1 / 1; width: 72px; height: 72px; }
+.flower-wordmark {
+  width: 104px;
+  overflow: hidden;
+  animation: wordmark-in 660ms var(--ease) 130ms both;
+}
+.flower-wordmark img { max-width: none; transform: translateX(-44px); }
+
+.brand > svg { width: clamp(116px, 10.4vw, 153px); height: auto; }
+.brand-flower { transform-origin: 27px 27px; transition: transform var(--component) var(--ease); }
+.brand:hover .brand-flower, .brand:focus-visible .brand-flower { transform: rotate(32deg); }
+.hero picture { overflow: hidden; }
+.hero picture img { width: 100%; height: 100%; }
+.hero-enter picture { animation: bouquet-in var(--hero-motion) var(--ease) both; }
+.hero-enter picture img { transform: scale(1.025); }
+.hero-moving picture img { animation: breathe 20s ease-in-out infinite; }
+.hero-moving::after { animation: light-shift 14s ease-in-out infinite; }
+.hero-enter #intro > * { animation: headline-in var(--hero-motion) var(--ease) both; }
+.hero-enter #intro .eyebrow { animation-delay: 60ms; }
+.hero-enter #intro h1 { animation-delay: 105ms; }
+.hero-enter #intro p { animation-delay: 165ms; }
+.hero-enter #intro .primary { animation-delay: 225ms; }
+.hero-enter #intro .primary:focus-visible { animation: none; }
+.hero-paused picture img, .hero-paused::after { animation-play-state: paused; }
+
+.hero.is-loading::before {
+  position: absolute;
+  content: "";
+  inset: auto 20px 20px auto;
+  width: 22px;
+  height: 22px;
+  background: url("bloom.svg") center / contain no-repeat;
+  opacity: .45;
+}
+.petal-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.motion-decoration { position: fixed; z-index: 11; pointer-events: none; }
+.bag-flight { border-radius: 50%; box-shadow: 0 3px 10px #65132d28; }
+.confirmation-flower { margin: 10px auto 20px; }
+
+dialog {
+  translate: 0 13px;
+  opacity: 0;
+  transition: opacity var(--component) var(--ease), translate var(--component) var(--ease),
+    display var(--component) allow-discrete, overlay var(--component) allow-discrete;
+}
+dialog[open] { opacity: 1; translate: none; }
+dialog::backdrop {
+  opacity: 0;
+  transition: opacity var(--component) ease, display var(--component) allow-discrete, overlay var(--component) allow-discrete;
+}
+dialog[open]::backdrop { opacity: 1; }
+@starting-style {
+  dialog[open] { translate: 0 13px; opacity: 0; }
+  dialog[open]::backdrop { opacity: 0; }
+}
+
+@keyframes wordmark-in {
+  from { opacity: 0; translate: 0 7px; }
+  70%, to { opacity: 1; translate: none; }
+}
+@keyframes veil-out {
+  0% { opacity: 1; }
+  46% { opacity: .97; }
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes bouquet-in {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+@keyframes headline-in {
+  from { opacity: .7; translate: 0 10px; }
+  to { opacity: 1; translate: none; }
+}
+@keyframes breathe { 0%, 100% { transform: scale(1.025); } 50% { transform: scale(1.055); } }
+@keyframes light-shift { 0%, 100% { opacity: 1; } 50% { opacity: .86; } }
+
+@media (max-width: 680px) {
+  .brand > svg { width: 108px; }
+  dialog { translate: 0 45px; }
+  @starting-style { dialog[open] { translate: 0 45px; } }
+}
+@media (max-width: 370px) { .brand > svg { width: 87px; } }
+@media (prefers-reduced-motion: reduce) {
+  .flower-intro, .intro-pending .flower-intro, .petal-canvas, .motion-decoration { display: none; }
+  .brand:hover .brand-flower, .brand:focus-visible .brand-flower { transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flower-mark .crown { transform-origin: 27px 27px; animation: intro-turn 780ms var(--ease) both; }
+  .flower-mark .petal { transform-origin: 27px 27px; animation: intro-open var(--speed) var(--delay) var(--ease) both; }
+  .flower-mark .bud { animation: intro-bud 680ms var(--ease) both; }
+}
+@keyframes intro-turn {
+  from { transform: rotate(-44deg); }
+  to { transform: rotate(0); }
+}
+@keyframes intro-open {
+  from { opacity: .25; transform: scale(.16,.08) rotate(var(--lean)); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes intro-bud { from { r: 6px; } to { r: 2.8px; } }

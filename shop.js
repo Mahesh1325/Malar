@@ -31,7 +31,10 @@ const panel=$('#panel')
 const t=(en,tamil)=>ta?tamil:en, label=x=>x[+ta], nameOf=i=>label(data[i]),unit=i=>data[i][3+Number(ta)],money=n=>'₹'+n.toLocaleString('en-IN')
 function persist(){try{for(const [k,v] of Object.entries({ta,bag,saved}))localStorage.setItem('malar-'+k,JSON.stringify(v))}catch{}}
 function btn(act,txt,cl='',aria=''){return `<button type="button" data-act="${act}" class="${cl}" ${aria?'aria-label="'+aria+'"':''}>${txt}</button>`}
-const ib=(a,i,l,c='')=>btn(a,icon(i),'icon '+c,l)
+const ib=(a,i,l,c='')=>{
+ const button=btn(a,icon(i),'icon '+c,l)
+ return a.startsWith('save:') ? button.replace('<button ', '<button aria-pressed="' + c.includes('loved') + '" ') : button
+}
 function photo(i){return `<span role="img" aria-label="${nameOf(i)}" class="photo" style="--x:${[.15,50,99.85][i%3]}%;--y:${[.15,50,99.85][Math.floor(i/3)]}%"></span>`}
 function msg(text){const el=$('#toast');el.textContent=text;el.className='show';clearTimeout(timer);timer=setTimeout(()=>el.className='',1900)}
 function count(){return Object.values(bag).reduce((n,v)=>n+v,0)}
@@ -52,6 +55,8 @@ window.addEventListener('scroll',activeNav,{passive:true})
 function render(){
  document.documentElement.lang=ta?'ta':'en'
  $('#hamburger').innerHTML=icon('menu')
+ $('#hamburger').setAttribute('aria-label', t('Menu','பட்டியல்'))
+ $('#dock').setAttribute('aria-label', t('Shop navigation','கடை வழிசெலுத்தல்'))
  $('#intro').innerHTML=`<div class="eyebrow">${leaf}${t('Hand-tied with love','அன்புடன் தொடுத்தது')}</div><h1>${t('Flowers for<br><em>every moment.</em>','மனம் போல<br><em>மலரட்டும்.</em>')}</h1><p>${t('From fragrant jasmine to hand-tied bouquets.','மல்லிகை முதல் பூங்கொத்து வரை.')}</p>${btn('all',t('Shop flowers','மலர்களை வாங்க'), 'primary')}`
  $('#categories').innerHTML='<div class="center">'+leaf+'<h2>'+t('Shop by category','வகைகள்')+'</h2>'+leaf+'</div><div class="categories">'+cats.map((c,i)=>btn('cat:'+i,photo(i)+label(c))).join('')+'</div>'
  $('#note').textContent=t('Malar design preview · Sample catalogue and prices','மலர் முன்னோட்டம் · மாதிரி தயாரிப்புகள் மற்றும் விலைகள்')
@@ -66,7 +71,7 @@ function products(){
  if(key=='occasion'){items=[...occasions[x][2]];heading=label(occasions[x])}
  if(sort!='default')items.sort((a,b)=>(data[a][2]-data[b][2])*(sort=='low'?1:-1))
  document.querySelectorAll('.categories button').forEach((b,i)=>b.classList.toggle('selected',filter=='cat:'+i))
- $('#shop').innerHTML=`<div class="heading"><h2>${heading}</h2><div class="row">${filter=='all'?'':btn('all',t('View all','அனைத்தும்'))}<select id="sort" aria-label="Sort flowers"><option value="default">${t('Featured','சிறப்புப் பூக்கள்')}</option><option value="low">${t('Price low to high','குறைந்த விலை')}</option><option value="high">${t('Price high to low','அதிக விலை')}</option></select></div></div><div class="grid">${items.map(i=>`<article class="card">${btn('detail:'+i,photo(i),'art')}${ib('save:'+i,'heart',(saved.includes(i)?t('Unsave ','நீக்கு '):t('Save ','சேமி '))+nameOf(i),'save '+(saved.includes(i)?'loved':''))}${btn('detail:'+i,nameOf(i),'name')}<div class="price"><div><b>${money(data[i][2])}</b> <small>/ ${unit(i)}</small></div>${ib('add:'+i,'plus',t('Add ','சேர் ')+nameOf(i),'plus')}</div></article>`).join('')}</div>`
+ $('#shop').innerHTML=`<div class="heading"><h2>${heading}</h2><div class="row">${filter=='all'?'':btn('all',t('View all','அனைத்தும்'))}<select id="sort" aria-label="${t('Sort flowers','மலர்களை வரிசைப்படுத்துக')}"><option value="default">${t('Featured','சிறப்புப் பூக்கள்')}</option><option value="low">${t('Price low to high','குறைந்த விலை')}</option><option value="high">${t('Price high to low','அதிக விலை')}</option></select></div></div><div class="grid">${items.map(i=>`<article class="card">${btn('detail:'+i,photo(i),'art')}${ib('save:'+i,'heart',(saved.includes(i)?t('Unsave ','நீக்கு '):t('Save ','சேமி '))+nameOf(i),'save '+(saved.includes(i)?'loved':''))}${btn('detail:'+i,nameOf(i),'name')}<div class="price"><div><b>${money(data[i][2])}</b> <small>/ ${unit(i)}</small></div>${ib('add:'+i,'plus',t('Add ','சேர் ')+nameOf(i),'plus')}</div></article>`).join('')}</div>`
  $('#sort').value=sort
  $('#sort').onchange=e=>{sort=e.target.value;products()}
 }
@@ -78,10 +83,10 @@ function openPanel(title,body){
 function list(ids){return ids.map(i=>btn('detail:'+i,photo(i)+'<span class="grow">'+nameOf(i)+'<small>'+unit(i)+'</small></span>'+money(data[i][2]),'line')).join('')}
 function step(i,n,type){return '<div class="counter">'+ib(type+'minus:'+i,'minus',t('Decrease','குறைக்க')+' '+nameOf(i))+'<span>'+n+'</span>'+ib(type+'plus:'+i,'plus',t('Increase','சேர்க்க')+' '+nameOf(i))+'</div>'}
 function detail(i){
- openPanel(nameOf(i),photo(i)+'<p>'+data[i][6+Number(ta)]+'</p><div class="price"><div><b>'+money(data[i][2])+'</b> / '+unit(i)+'</div>'+ib('save:'+i,'heart',t('Save','சேமி'),'saveDetail '+(saved.includes(i)?'loved':''))+'</div><div class="price">'+step(i,qty,'q')+'<b>'+money(data[i][2]*qty)+'</b></div>'+btn('buy:'+i,t('Add to bag','கூடையில் சேர்'),'primary'))
+ openPanel(nameOf(i),photo(i)+'<p>'+data[i][6+Number(ta)]+'</p><div class="price"><div><b>'+money(data[i][2])+'</b> / '+unit(i)+'</div>'+ib('save:'+i,'heart',(saved.includes(i)?t('Unsave ','நீக்கு '):t('Save ','சேமி '))+nameOf(i),'saveDetail '+(saved.includes(i)?'loved':''))+'</div><div class="price">'+step(i,qty,'q')+'<b>'+money(data[i][2]*qty)+'</b></div>'+btn('buy:'+i,t('Add to bag','கூடையில் சேர்'),'primary'))
 }
 function showBag(){
- const rows=Object.keys(bag).map(i=>'<div class="line">'+photo(i)+'<div class="grow">'+nameOf(i)+'<small>'+money(data[i][2]*bag[i])+' · '+bag[i]+' × '+unit(i)+'</small></div>'+step(i,bag[i],'b')+'</div>').join('')
+ const rows=Object.keys(bag).map(i=>'<div class="line" data-bag-item="'+i+'">'+photo(i)+'<div class="grow">'+nameOf(i)+'<small>'+money(data[i][2]*bag[i])+' · '+bag[i]+' × '+unit(i)+'</small></div>'+step(i,bag[i],'b')+'</div>').join('')
  openPanel(t('Your bag','உங்கள் கூடை'),rows?rows+'<div class="price"><b>'+t('Subtotal','மொத்தம்')+'</b><b>'+money(total())+'</b></div>'+btn('checkout',t('Checkout','தொடரவும்'),'primary')+btn('continue',t('Continue shopping','மேலும் வாங்க'),'line'):t('Your bag is empty.','கூடை காலியாக உள்ளது.')+btn('all',t('Shop flowers','மலர்களை வாங்க'),'primary'))
 }
 function checkout(){
@@ -89,7 +94,7 @@ function checkout(){
  openPanel(t('Checkout preview','முன்னோட்டம்'),`<p class="notice">${t('Demo only. No payment, order or message will be sent.','இது மாதிரி மட்டுமே. பணம், ஆர்டர் அல்லது செய்தி அனுப்பப்படாது.')}</p>
  <div class="choices">${btn('pickup',t('Store pickup','நேரில் பெற'),pickup?'selected':'')}${btn('delivery',t('Delivery','டெலிவரி'),pickup?'':'selected')}</div>
  <p>${pickup?t('Collect at Malar','மலர் கடையில் பெறவும்'):t('Sample address · Madurai','மாதிரி முகவரி · மதுரை')}</p>
- <select aria-label="Time" id="time"><option>${t('Today','இன்று')} · 5–7 PM</option><option>${t('Tomorrow','நாளை')} · 8–10 AM</option></select>
+ <select aria-label="${t('Time','நேரம்')}" id="time"><option>${t('Today','இன்று')} · 5–7 PM</option><option>${t('Tomorrow','நாளை')} · 8–10 AM</option></select>
  <div class="price">${t('Flowers','மலர்கள்')}<span>${money(total())}</span></div>
  <div class="price">${t('Delivery fee','டெலிவரி கட்டணம்')}<span>${money(fee)}</span></div>
  <div class="price"><b>${t('Total','மொத்தம்')}</b><b>${money(total()+fee)}</b></div>
@@ -97,7 +102,7 @@ function checkout(){
 }
 function finish(){
  const amount=money(total()+(fulfil=='delivery'?50:0)),time=$('#time').value,wa=$('#wa').checked
- openPanel(t('Demo complete','மாதிரி முடிந்தது'),`<img src="bloom.svg" width="80" alt="" style="margin:10px auto 20px"><p>${t('Your sample order','மாதிரி ஆர்டர்')} · ${amount} · ${time}</p>${wa?'<p class="notice">WhatsApp · '+t('Preview','முன்னோட்டம்')+'<br><b>Malar · மலர்</b><br>'+t('Your flowers are confirmed for ','உங்கள் மலர்கள் உறுதி செய்யப்பட்டன · ')+time+'<br>'+t('Total','மொத்தம்')+' '+amount+'</p>':''}<p class="muted">${t('No real order was placed or message sent.','ஆர்டர் பதிவாகவில்லை. செய்தி அனுப்பப்படவில்லை.')}</p>${btn('home',t('Back to home','முகப்பு'),'primary')}`)
+ openPanel(t('Demo complete','மாதிரி முடிந்தது'),`<img src="bloom.svg" width="80" height="80" alt="" class="confirmation-flower"><p>${t('Your sample order','மாதிரி ஆர்டர்')} · ${amount} · ${time}</p>${wa?'<p class="notice">WhatsApp · '+t('Preview','முன்னோட்டம்')+'<br><b>Malar · மலர்</b><br>'+t('Your flowers are confirmed for ','உங்கள் மலர்கள் உறுதி செய்யப்பட்டன · ')+time+'<br>'+t('Total','மொத்தம்')+' '+amount+'</p>':''}<p class="muted">${t('No real order was placed or message sent.','ஆர்டர் பதிவாகவில்லை. செய்தி அனுப்பப்படவில்லை.')}</p>${btn('home',t('Back to home','முகப்பு'),'primary')}`)
  bag={};persist();chrome()
 }
 function navigate(action){
@@ -105,7 +110,7 @@ function navigate(action){
  if(action=='home'){filter='all';products();window.scrollTo({top:0});return}
  filter=action;products();$('#shop').scrollIntoView()
 }
-function action(a){
+function action(a, trigger){
  const [key,num]=a.split(':'),i=Number(num)
  switch(key){
  case 'all':case 'home':case 'cat':case 'occasion':return navigate(a)
@@ -116,21 +121,44 @@ function action(a){
  case 'occasions':return openPanel(t('Occasions','நிகழ்வுகள்'),occasions.map((c,i)=>btn('occasion:'+i,photo(c[2][0])+label(c),'line')).join(''))
  case 'prices':return openPanel(t('Today’s prices','இன்றைய விலை'),'<p class="muted">'+t('Sample prices · Select a flower to see details.','மாதிரி விலை · விவரங்களுக்கு மலரைத் தேர்ந்தெடுக்கவும்.')+'</p>'+list([1,8,4,3,2,0,7,5,6]))
  case 'search':
- openPanel(t('Find flowers','மலர்களைத் தேடுக'),'<input type="search" aria-label="Search" placeholder="'+t('Try roses or மல்லிகை','மல்லிகை அல்லது roses')+'"><div id="results">'+list(order)+'</div>')
+ openPanel(t('Find flowers','மலர்களைத் தேடுக'),'<input type="search" aria-label="'+t('Search','தேடுக')+'" placeholder="'+t('Try roses or மல்லிகை','மல்லிகை அல்லது roses')+'"><div id="results">'+list(order)+'</div>')
  panel.querySelector('input').focus()
  panel.querySelector('input').oninput=e=>{const q=e.target.value.trim().toLowerCase();$('#results').innerHTML=list(order.filter(i=>[...data[i].slice(0,2),...cats[data[i][5]],...data[i].slice(6)].join(' ').toLowerCase().includes(q)))||'<p style="margin-top:18px">'+t('No flowers found. Try another name.','வேறு பெயரில் தேடவும்.')+'</p>'}
  return
  case 'saved':return openPanel(t('Saved flowers','விருப்ப மலர்கள்'),saved.length?list(saved):t('Tap a heart to save your favourite flowers.','விருப்ப மலர்களைச் சேமிக்க இதயத்தைத் தொடவும்.')+btn('all',t('Shop flowers','மலர்களை வாங்க'),'primary'))
- case 'save':saved=saved.includes(i)?saved.filter(x=>x!==i):[...saved,i];persist();products();chrome();if(panel.open)panel.querySelector('.saveDetail').classList.toggle('loved',saved.includes(i));else msg(saved.includes(i)?t('Saved to favourites','சேமிக்கப்பட்டது'):t('Removed from favourites','நீக்கப்பட்டது'));return
+ case 'save': {
+  const loved = !saved.includes(i)
+  saved = loved ? [...saved, i] : saved.filter(id => id !== i)
+  persist()
+  chrome()
+  for (const button of document.querySelectorAll('[data-act="save:' + i + '"]')) {
+   button.classList.toggle('loved', loved)
+   button.setAttribute('aria-label', (loved ? t('Unsave ', 'நீக்கு ') : t('Save ', 'சேமி ')) + nameOf(i))
+   button.setAttribute('aria-pressed', String(loved))
+  }
+  if (!panel.open) msg(loved ? t('Saved to favourites','சேமிக்கப்பட்டது') : t('Removed from favourites','நீக்கப்பட்டது'))
+  if (loved) document.dispatchEvent(new CustomEvent('malar:wishlist', {detail: trigger}))
+  return
+ }
  case 'detail':qty=1;return detail(i)
  case 'qminus':case 'qplus':qty=Math.max(1,qty+(key=='qplus'?1:-1));return detail(i)
- case 'add':case 'buy':bag[i]=(bag[i]||0)+(key=='buy'?qty:1);persist();chrome();if(key=='buy')return showBag();return msg(nameOf(i)+t(' added to bag',' கூடையில் சேர்க்கப்பட்டது'))
- case 'bplus':case 'bminus':bag[i]+=key=='bplus'?1:-1;if(!bag[i])delete bag[i];persist();chrome();return showBag()
+ case 'add':case 'buy': {
+  const photo = trigger.closest('.card, .inside')?.querySelector('.photo')
+  bag[i] = (bag[i] || 0) + (key === 'buy' ? qty : 1)
+  persist()
+  chrome()
+  const change = {photo, bounds: photo?.getBoundingClientRect(), item: i, inPanel: key === 'buy'}
+  if (change.inPanel) showBag()
+  else msg(nameOf(i) + t(' added to bag',' கூடையில் சேர்க்கப்பட்டது'))
+  document.dispatchEvent(new CustomEvent('malar:bag', {detail: change}))
+  return
+ }
+ case 'bplus':case 'bminus':bag[i]+=key=='bplus'?1:-1;if(!bag[i])delete bag[i];persist();chrome();showBag();document.dispatchEvent(new Event('malar:bag'));return
  case 'bag':return showBag()
  case 'pickup':case 'delivery':fulfil=key;return checkout()
  case 'checkout':return checkout()
  case 'finish':return finish()
  }
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)action(b.dataset.act);if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}})
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)action(b.dataset.act,b);if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}})
 render()
