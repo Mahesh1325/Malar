@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "../styles/storefront.css";
+@import "../styles/animations.css";
+@layer base {
+  dialog { margin: auto; }
+}
+@media (max-width:680px) { dialog { margin: auto 0 0; } }
+.petal { position:absolute; pointer-events:none; opacity:0; z-index:-1; }

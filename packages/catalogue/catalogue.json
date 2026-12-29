@@ -1,0 +1,1140 @@
+{
+  "giftCategories": {
+    "combos": [
+      "Gift sets",
+      "பரிசுத் தொகுப்புகள்"
+    ],
+    "bags": [
+      "Gift bags",
+      "பரிசுப் பைகள்"
+    ],
+    "budget": [
+      "Budget sets",
+      "சிக்கனத் தொகுப்புகள்"
+    ],
+    "bottles": [
+      "Bottles & flasks",
+      "குடுவைகள்"
+    ]
+  },
+  "products": [
+    {
+      "id": "gift-147",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Jewel box combo",
+        "நகைப் பெட்டி தொகுப்பு"
+      ],
+      "description": [
+        "A floral thank-you bag paired with a patterned keepsake box.",
+        "அச்சிட்ட நகைப் பெட்டியும் மலர் வடிவ நன்றிப் பையும்."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/jewel-box-combo-147-01.jpg",
+        "/assets/images/gifts/combo-packs/jewel-box-combo-147-02.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-159",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Pichwai Non woven bag",
+        "பிச்வாய் நெய்யாத பை"
+      ],
+      "description": [
+        "A Pichwai-print gift bag shown with bright contrasting handles.",
+        "மாறுபட்ட வண்ணக் கைப்பிடிகளுடன் பிச்வாய் அச்சுப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/pichwai-non-woven-bag-159-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-28",
+      "collection": "gifts",
+      "category": "budget",
+      "name": [
+        "3 inch Tin combo",
+        "3 அங்குல டின் தொகுப்பு"
+      ],
+      "description": [
+        "A 3-inch tin with a gift bag, haldi and kumkum.",
+        "பரிசுப் பை, மஞ்சள், குங்குமத்துடன் 3 அங்குல டின்."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/budget-friendly-combos/3-inch-tin-combo-28-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-40",
+      "collection": "gifts",
+      "category": "bottles",
+      "name": [
+        "Vacuum flask set",
+        "வெற்றிட பிளாஸ்க் தொகுப்பு"
+      ],
+      "description": [
+        "A boxed vacuum flask set with matching cups.",
+        "பொருத்தமான கோப்பைகளுடன் பெட்டியில் வரும் வெற்றிட பிளாஸ்க் தொகுப்பு."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bottles/vacuum-flask-set-40-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-128",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Varalakshmi combo 3",
+        "வரலட்சுமி தொகுப்பு 3"
+      ],
+      "description": [
+        "A purple drawstring pouch paired with haldi and kumkum.",
+        "மஞ்சள், குங்குமத்துடன் ஊதா நிறச் சுருக்குப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/varalakshmi-combo-3-128-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-129",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Varalakshmi combo 4",
+        "வரலட்சுமி தொகுப்பு 4"
+      ],
+      "description": [
+        "A printed gift bag paired with a small festive tray.",
+        "சிறிய விழாத் தட்டுடன் அச்சிட்ட பரிசுப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/varalakshmi-combo-4-129-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-130",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Varalakshmi combo 5",
+        "வரலட்சுமி தொகுப்பு 5"
+      ],
+      "description": [
+        "A patterned pouch with bangles and festive accessories.",
+        "வளையல்கள், விழாப் பொருட்களுடன் அச்சிட்ட பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/varalakshmi-combo-5-130-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-131",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Varalakshmi combo 6",
+        "வரலட்சுமி தொகுப்பு 6"
+      ],
+      "description": [
+        "A pale patterned pouch with a printed tin and festive accessories.",
+        "அச்சிட்ட டின், விழாப் பொருட்களுடன் வெளிர் நிறப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/varalakshmi-combo-6-131-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-132",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Varalakshmi combo 7",
+        "வரலட்சுமி தொகுப்பு 7"
+      ],
+      "description": [
+        "A handled gift bag alongside a ribbed canister and festive accessories.",
+        "கைப்பிடிப் பை, வரிக்கோடுள்ள குடுவை மற்றும் விழாப் பொருட்கள்."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/varalakshmi-combo-7-132-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-134",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Varalakshmi combo 11",
+        "வரலட்சுமி தொகுப்பு 11"
+      ],
+      "description": [
+        "A festive handled bag with an orange pouch and accessories.",
+        "ஆரஞ்சு நிறச் சிறுபை, விழாப் பொருட்களுடன் கைப்பிடிப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/varalakshmi-combo-11-134-01.jpg",
+        "/assets/images/gifts/combo-packs/varalakshmi-combo-11-134-02.jpg",
+        "/assets/images/gifts/combo-packs/varalakshmi-combo-11-134-03.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-142",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Tin combo with laser customisation",
+        "லேசர் தனிப்பயன் டின் தொகுப்பு"
+      ],
+      "description": [
+        "A patterned tin and a blue-handled bag. Confirm engraving options with the shop.",
+        "அச்சிட்ட டின், நீலக் கைப்பிடிப் பை. லேசர் வடிவத்தை கடையில் உறுதி செய்யவும்."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/tin-combo-with-laser-customisation-142-01.jpg",
+        "/assets/images/gifts/combo-packs/tin-combo-with-laser-customisation-142-02.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-143",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "German silver bag combo",
+        "ஜெர்மன் சில்வர் பரிசுப் பைத் தொகுப்பு"
+      ],
+      "description": [
+        "An illustrated gift bag paired with a round tray.",
+        "வட்டத் தட்டுடன் ஓவியம் அச்சிட்ட பரிசுப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/german-silver-bag-combo-143-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-148",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "8 inch German silver combo",
+        "8 அங்குல ஜெர்மன் சில்வர் தொகுப்பு"
+      ],
+      "description": [
+        "An 8-inch German silver gift set with colourful packaging options shown.",
+        "வண்ணப் பரிசுப் பை வடிவங்களுடன் 8 அங்குல ஜெர்மன் சில்வர் தொகுப்பு."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/8-inch-german-silver-combo-148-01.jpg",
+        "/assets/images/gifts/combo-packs/8-inch-german-silver-combo-148-02.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-149",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Window canister combo",
+        "சாளரக் குடுவைத் தொகுப்பு"
+      ],
+      "description": [
+        "A windowed canister paired with a floral gift bag.",
+        "உள்ளே தெரியும் குடுவையுடன் மலர் அச்சுப் பரிசுப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/window-canister-combo-149-01.jpg",
+        "/assets/images/gifts/combo-packs/window-canister-combo-149-02.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-156",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Nice bottle combo with laser print",
+        "லேசர் அச்சு நைஸ் குடுவைத் தொகுப்பு"
+      ],
+      "description": [
+        "A bottle and illustrated gift bag. Confirm laser-print options with the shop.",
+        "குடுவையும் ஓவியப் பையும். லேசர் அச்சு விருப்பங்களை கடையில் உறுதி செய்யவும்."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/nice-bottle-combo-with-free-laser-print-156-01.jpg",
+        "/assets/images/gifts/combo-packs/nice-bottle-combo-with-free-laser-print-156-02.jpg",
+        "/assets/images/gifts/combo-packs/nice-bottle-combo-with-free-laser-print-156-03.jpg",
+        "/assets/images/gifts/combo-packs/nice-bottle-combo-with-free-laser-print-156-04.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-157",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Kolam Non woven bag",
+        "கோல வடிவ நெய்யாத பை"
+      ],
+      "description": [
+        "A non-woven bag with a traditional kolam print.",
+        "பாரம்பரியக் கோலம் அச்சிட்ட நெய்யாத பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/kolam-non-woven-bag-157-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-158",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Murugan Non woven bag",
+        "முருகன் நெய்யாத பை"
+      ],
+      "description": [
+        "A handled non-woven bag with an illustration of Murugan.",
+        "முருகன் ஓவியம் அச்சிட்ட கைப்பிடியுள்ள நெய்யாத பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/murugan-non-woven-bag-158-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-160",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Non woven Thank you bag",
+        "நன்றி அச்சிட்ட நெய்யாத பை"
+      ],
+      "description": [
+        "A non-woven thank-you bag with a floral wreath design.",
+        "மலர் வளையத்துடன் நன்றி அச்சிட்ட நெய்யாத பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/non-woven-thank-you-bag-160-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-161",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Baby shower bag - Non woven",
+        "வளைகாப்பு நெய்யாத பை"
+      ],
+      "description": [
+        "A non-woven baby shower bag with playful pink and blue motifs.",
+        "இளஞ்சிவப்பு, நீல வடிவங்களில் நெய்யாத வளைகாப்புப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/baby-shower-bag-non-woven-161-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-162",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Stainless steel plate combo 1",
+        "துருப்பிடிக்காத எஃகுத் தட்டுத் தொகுப்பு 1"
+      ],
+      "description": [
+        "A square steel plate paired with a kolam-print bag.",
+        "கோல அச்சுப் பையுடன் சதுர எஃகுத் தட்டு."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/stainless-steel-plate-combo-1-162-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-164",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Stainless steel plate combo 3",
+        "துருப்பிடிக்காத எஃகுத் தட்டுத் தொகுப்பு 3"
+      ],
+      "description": [
+        "A square steel plate paired with an illustrated gift bag.",
+        "ஓவியம் அச்சிட்ட பரிசுப் பையுடன் சதுர எஃகுத் தட்டு."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/stainless-steel-plate-combo-3-164-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-165",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Baby shower combo 1",
+        "வளைகாப்புப் பரிசுத் தொகுப்பு 1"
+      ],
+      "description": [
+        "A blue-handled baby shower bag paired with a floral tin.",
+        "மலர் வடிவ டின்னுடன் நீலக் கைப்பிடி வளைகாப்புப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/baby-shower-combo-1-165-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-166",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Baby shower combo 2",
+        "வளைகாப்புப் பரிசுத் தொகுப்பு 2"
+      ],
+      "description": [
+        "A baby shower bag with gold footprints and a square steel plate.",
+        "தங்க நிறப் பாத அச்சுப் பையும் சதுர எஃகுத் தட்டும்."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/baby-shower-combo-2-166-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-170",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Jute Bag 12*12",
+        "12 × 12 சணல் பை"
+      ],
+      "description": [
+        "A square jute bag with decorative borders and colourful handles.",
+        "அலங்கார ஓரங்களும் வண்ணக் கைப்பிடிகளும் கொண்ட சதுரச் சணல் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/jute-bag-12x12-170-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-171",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Madras Check jute bag",
+        "மெட்ராஸ் கட்டம் சணல் பை"
+      ],
+      "description": [
+        "A jute bag in bright Madras checks with contrasting trim.",
+        "வண்ணமயமான மெட்ராஸ் கட்டங்களும் மாறுபட்ட ஓரமும் கொண்ட சணல் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/madras-check-jute-bag-171-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-172",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Non Woven Thankyou Bag",
+        "மலர் வடிவ நன்றிப் பை"
+      ],
+      "description": [
+        "A purple-handled non-woven bag with a floral thank-you print.",
+        "மலர் நன்றி அச்சும் ஊதாக் கைப்பிடியும் கொண்ட நெய்யாத பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/non-woven-thankyou-bag-172-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-173",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Vinayagar Non Woven Bag",
+        "விநாயகர் நெய்யாத பை"
+      ],
+      "description": [
+        "A non-woven gift bag with a Vinayagar motif in several colours.",
+        "பல வண்ணங்களில் காட்டப்பட்ட விநாயகர் அச்சு நெய்யாத பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/vinayagar-non-woven-bag-173-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-174",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Full Canvas Murugan bag",
+        "முருகன் கேன்வாஸ் பை"
+      ],
+      "description": [
+        "A canvas gift bag featuring an illustrated Murugan design.",
+        "முருகன் ஓவியம் கொண்ட கேன்வாஸ் பரிசுப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/full-canvas-murugan-bag-174-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-175",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Baby Shower Canvas Bag",
+        "வளைகாப்பு கேன்வாஸ் பை"
+      ],
+      "description": [
+        "A printed baby shower canvas bag shown in blue and pink designs.",
+        "நீலம், இளஞ்சிவப்பு வடிவங்களில் காட்டப்பட்ட கேன்வாஸ் வளைகாப்புப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/baby-shower-canvas-bag-175-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-176",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Baby shower Non woven Bag",
+        "வளைகாப்பு நெய்யாத கைப்பிடிப் பை"
+      ],
+      "description": [
+        "A non-woven party bag with matching handles and baby shower prints.",
+        "பொருத்தமான கைப்பிடியும் வளைகாப்பு அச்சும் கொண்ட நெய்யாத பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/baby-shower-non-woven-bag-176-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-29",
+      "collection": "gifts",
+      "category": "budget",
+      "name": [
+        "6 inch tin combo",
+        "6 அங்குல டின் தொகுப்பு"
+      ],
+      "description": [
+        "A 6-inch tin with a gift bag, haldi and kumkum.",
+        "பரிசுப் பை, மஞ்சள், குங்குமத்துடன் 6 அங்குல டின்."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/budget-friendly-combos/6-inch-tin-combo-29-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-33",
+      "collection": "gifts",
+      "category": "bottles",
+      "name": [
+        "6oup Glass Bottle",
+        "6oup கண்ணாடிக் குடுவை"
+      ],
+      "description": [
+        "A glass bottle shown with coloured sleeves and matching lids.",
+        "வண்ண உறைகளும் பொருத்தமான மூடிகளும் கொண்ட கண்ணாடிக் குடுவை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bottles/6oup-glass-bottle-33-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-34",
+      "collection": "gifts",
+      "category": "bottles",
+      "name": [
+        "Nice Glass Bottle",
+        "நைஸ் கண்ணாடிக் குடுவை"
+      ],
+      "description": [
+        "A glass bottle shown in a range of pastel finishes.",
+        "பல வெளிர் நிறங்களில் காட்டப்பட்ட கண்ணாடிக் குடுவை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bottles/nice-glass-bottle-34-01.jpg",
+        "/assets/images/gifts/bottles/nice-glass-bottle-34-02.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-35",
+      "collection": "gifts",
+      "category": "bottles",
+      "name": [
+        "Youth Bottle",
+        "யூத் குடுவை"
+      ],
+      "description": [
+        "A slim bottle with a contrasting lid, shown in several colours.",
+        "மாறுபட்ட மூடியுடன் பல வண்ணங்களில் காட்டப்பட்ட மெலிந்த குடுவை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bottles/youth-bottle-35-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-36",
+      "collection": "gifts",
+      "category": "bottles",
+      "name": [
+        "Bunny Bottle",
+        "பன்னி குடுவை"
+      ],
+      "description": [
+        "A compact bottle with a bunny-style lid in assorted colours.",
+        "பல வண்ணங்களில் முயல் வடிவ மூடியுடன் சிறிய குடுவை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bottles/bunny-bottle-36-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-51",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Thank you paper bag",
+        "நன்றி அச்சிட்ட காகிதப் பை"
+      ],
+      "description": [
+        "A handled paper gift bag with an all-over print.",
+        "முழுவதும் அச்சிட்ட கைப்பிடியுள்ள காகிதப் பரிசுப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/thank-you-paper-bag-51-01.jpg",
+        "/assets/images/gifts/bag/thank-you-paper-bag-51-02.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-52",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Patterned thank-you paper bag",
+        "வடிவ அச்சுக் காகித நன்றிப் பை"
+      ],
+      "description": [
+        "A printed paper bag with cord handles for thank-you gifts.",
+        "நன்றிப் பரிசுகளுக்கான கயிற்றுக் கைப்பிடியுள்ள அச்சுக் காகிதப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/thank-you-paper-bag-52-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-53",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Full Jute (Katta Pai)",
+        "முழுச் சணல் கட்டைப் பை"
+      ],
+      "description": [
+        "A traditional jute katta pai shown in assorted prints.",
+        "பல அச்சு வடிவங்களில் காட்டப்பட்ட பாரம்பரியச் சணல் கட்டைப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/full-jute-katta-pai-53-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-54",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Pvc Thank you bag 7*9",
+        "7 × 9 பிவிசி நன்றிப் பை"
+      ],
+      "description": [
+        "A PVC thank-you bag with a floral print and rounded handles.",
+        "மலர் அச்சும் வளைந்த கைப்பிடிகளும் கொண்ட பிவிசி நன்றிப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/pvc-thank-you-bag-7x9-54-01.jpg",
+        "/assets/images/gifts/bag/pvc-thank-you-bag-7x9-54-02.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-55",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Window bag 10*12",
+        "10 × 12 சாளரப் பை"
+      ],
+      "description": [
+        "A handled bag with a clear front window and decorative trim.",
+        "தெளிவான முன்சாளரமும் அலங்கார ஓரமும் கொண்ட கைப்பிடிப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/window-bag-10x12-55-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-56",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Window bag 8*10",
+        "8 × 10 சாளரப் பை"
+      ],
+      "description": [
+        "A compact handled bag with a clear front window.",
+        "தெளிவான முன்சாளரமுள்ள சிறிய கைப்பிடிப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/window-bag-8x10-56-01.jpg",
+        "/assets/images/gifts/bag/window-bag-8x10-56-02.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-57",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Printed jute bag 8*10",
+        "8 × 10 அச்சிட்ட சணல் பை"
+      ],
+      "description": [
+        "A patterned jute gift bag shown with several handle colours.",
+        "பல கைப்பிடி வண்ணங்களில் காட்டப்பட்ட அச்சிட்ட சணல் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/printed-jute-bag-8x10-57-01.jpg",
+        "/assets/images/gifts/bag/printed-jute-bag-8x10-57-02.jpg",
+        "/assets/images/gifts/bag/printed-jute-bag-8x10-57-03.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-74",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Return gift combo 1",
+        "மறுபரிசுத் தொகுப்பு 1"
+      ],
+      "description": [
+        "A red-handled thank-you bag paired with a patterned tin.",
+        "அச்சிட்ட டின்னுடன் சிவப்புக் கைப்பிடி நன்றிப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/return-gift-combo-1-74-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-78",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Return gift combo 5",
+        "மறுபரிசுத் தொகுப்பு 5"
+      ],
+      "description": [
+        "A purple drawstring pouch with bangles and festive accessories.",
+        "வளையல்கள், விழாப் பொருட்களுடன் ஊதாச் சுருக்குப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/return-gift-combo-5-78-01.jpg",
+        "/assets/images/gifts/combo-packs/return-gift-combo-5-78-02.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-80",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Return gift combo 6",
+        "மறுபரிசுத் தொகுப்பு 6"
+      ],
+      "description": [
+        "A red-trimmed gift bag paired with a pink bottle.",
+        "இளஞ்சிவப்புக் குடுவையுடன் சிவப்பு ஓரமுள்ள பரிசுப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/return-gift-combo-6-80-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-81",
+      "collection": "gifts",
+      "category": "combos",
+      "name": [
+        "Baby shower combo",
+        "வளைகாப்புப் பரிசுத் தொகுப்பு"
+      ],
+      "description": [
+        "A footprint-print baby shower bag paired with a festive tin.",
+        "விழா டின்னுடன் பாத அச்சு வளைகாப்புப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/combo-packs/baby-shower-combo-81-01.jpg",
+        "/assets/images/gifts/combo-packs/baby-shower-combo-81-02.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-87",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "vinayagar jute bag",
+        "விநாயகர் சணல் பை"
+      ],
+      "description": [
+        "A jute gift bag with a Vinayagar print and contrasting handles.",
+        "விநாயகர் அச்சும் மாறுபட்ட வண்ணக் கைப்பிடிகளும் கொண்ட சணல் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/vinayagar-jute-bag-87-01.jpg",
+        "/assets/images/gifts/bag/vinayagar-jute-bag-87-02.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-88",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "kalamkari jute bag",
+        "கலம்காரி சணல் பை"
+      ],
+      "description": [
+        "A jute bag with a Kalamkari-patterned panel.",
+        "கலம்காரி வடிவப் பகுதியுடன் கூடிய சணல் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/kalamkari-jute-bag-88-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-89",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "Baby Shower Jute Bag",
+        "வளைகாப்பு சணல் பை"
+      ],
+      "description": [
+        "A jute baby shower bag shown in purple and natural tones.",
+        "ஊதா, இயற்கைச் சணல் வண்ணங்களில் காட்டப்பட்ட வளைகாப்புப் பை."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/baby-shower-jute-bag-89-01.jpg"
+      ],
+      "sample": false
+    },
+    {
+      "id": "gift-90",
+      "collection": "gifts",
+      "category": "bags",
+      "name": [
+        "printed gift bags",
+        "அச்சிட்ட பரிசுப் பைகள்"
+      ],
+      "description": [
+        "A selection of handled bags with all-over prints.",
+        "முழுவதும் அச்சிட்ட கைப்பிடிப் பரிசுப் பை வடிவங்கள்."
+      ],
+      "unit": [
+        "item",
+        "பொருள்"
+      ],
+      "price": null,
+      "images": [
+        "/assets/images/gifts/bag/printed-gift-bags-90-01.jpg"
+      ],
+      "sample": false
+    }
+  ]
+}

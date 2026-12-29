@@ -20,3 +20,9 @@ Open `index.html` for a local preview. The build also creates a standalone site 
 - Flower listings and flower checkout use the sample data. Live fulfilment and payment are future work.
 
 See the [project audit](PROJECT_AUDIT.md) for the original storefront and asset inventory.
+
+## New stack migration
+
+A parallel Next.js + TypeScript / Tailwind + GSAP / NestJS / PostgreSQL + Prisma implementation is under apps/. The existing static site remains active until cutover. See [migration architecture and setup](docs/ARCHITECTURE.md) for structure, API endpoints, setup, verification, and migration gaps.
+
+**Updated storefront scope:** Gifts are the main catalogue. Bouquets and Garlands are separate navigation collections awaiting confirmed content; sample loose-flower inventory and daily-price navigation are not part of the Next.js storefront. The original static preview remains unchanged.

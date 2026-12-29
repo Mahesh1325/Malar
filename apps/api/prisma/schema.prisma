@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Collection {
+  gifts
+  flowers
+  bouquets
+  garlands
+}
+
+model Product {
+  id             String     @id
+  collection     Collection
+  category       String
+  nameEn         String
+  nameTa         String
+  descriptionEn  String
+  descriptionTa  String
+  unitEn         String
+  unitTa         String
+  pricePaise     Int?
+  images         String[]
+  sample         Boolean    @default(false)
+  active         Boolean    @default(true)
+  displayOrder   Int        @default(0)
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@index([collection, category, active])
+}
+
