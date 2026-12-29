@@ -1,7 +1,11 @@
 import { build } from "esbuild";
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 const result=await build({entryPoints:["gift-catalogue.js"],bundle:true,format:"esm",platform:"node",write:false});
 const {gifts,giftCategories}=await import("data:text/javascript;base64,"+Buffer.from(result.outputFiles[0].text).toString("base64"));
-const catalogue={giftCategories,products:gifts.map(p=>({...p,images:p.images.map(path=>"/assets/images/gifts/"+path.replace("product-images/","")),sample:false}))};
-await writeFile("packages/catalogue/catalogue.json",JSON.stringify(catalogue,null,2)+"\n");
-console.log("Imported",catalogue.products.length,"gift products");
+const path = "packages/catalogue/catalogue.json";
+const catalogue = JSON.parse(await readFile(path, "utf8"));
+const giftProducts = gifts.map(p=>({...p,images:p.images.map(path=>"/assets/images/gifts/"+path.replace("product-images/","")),sample:false}));
+catalogue.giftCategories = giftCategories;
+catalogue.products = [...giftProducts, ...catalogue.products.filter(p => p.collection !== "gifts")];
+await writeFile(path, JSON.stringify(catalogue,null,2)+"\n");
+console.log("Imported",giftProducts.length,"gift products");

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import BrandIntro from "@/components/brand-loader";
@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description: "Browse return gifts, festive gift sets, gift bags, bouquets and garlands.",
   icons: { icon: "/assets/icons/mt-icon.svg" },
 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return <html lang="en"><head><link rel="stylesheet" href="/assets/fonts/fonts.css" /></head><body><BrandIntro/>{children}</body></html>;
 }

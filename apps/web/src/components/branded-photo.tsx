@@ -1,21 +1,30 @@
 "use client";
-import { useState, type CSSProperties } from "react";
+import Image from "next/image";
+import { useState, type CSSProperties, type SyntheticEvent } from "react";
 import coordinates from "../../../../packages/catalogue/seal-layout.json";
 
 const layout:Record<string,number[]>=coordinates;
 
-export default function BrandedPhoto({src,alt}:{src:string;alt:string}) {
-  const [loaded,setLoaded]=useState(false);
+export default function BrandedPhoto({src,alt,sizes,seal,eager}:{src:string;alt:string;sizes:string;seal:boolean;eager:boolean}) {
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [ratio, setRatio] = useState(1);
   const key=src.replace(/^\/assets\/images\/gifts\//,"");
-  const position=layout[key];
-  if(!position)return <img className="photo gift-photo" src={src} alt={alt} loading="lazy" decoding="async"/>;
-  const [x,y,size,width,height]=position;
-  return <span className="photo gift-photo branded-photo" style={{"--photo-ratio":width/height} as CSSProperties}>
-    <span className="photo-inner">
-      <img className="photo-image" ref={element=>{if(element?.complete&&element.naturalWidth)setLoaded(true);}} src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" onLoad={()=>setLoaded(true)} onError={()=>setLoaded(false)}/>
-      {loaded&&<img className="rotating-seal" alt="" aria-hidden="true" src="/assets/images/branding/MT-Seal.svg" loading="lazy" decoding="async" style={{
+  const position = layout[key];
+  const [x,y,size,width,height] = position ?? [];
+  const dimensions = position ? {width, height} : {fill: true as const};
+  const imageProps = {className: "photo-image", src, alt, sizes, loading: eager ? "eager" as const : "lazy" as const,
+    onLoad: (event: SyntheticEvent<HTMLImageElement>) => {
+      const {naturalWidth, naturalHeight} = event.currentTarget;
+      if (!position && naturalHeight) setRatio(naturalWidth / naturalHeight);
+      setLoaded(true);
+    }, onError: () => setFailed(true)};
+  return <span className="photo gift-photo branded-photo" style={{"--photo-ratio":position ? width/height : ratio} as CSSProperties}>
+    <span className={position ? "photo-inner" : "photo-fluid"}>
+      {!failed && (src.startsWith("/assets/") ? <Image {...imageProps} {...dimensions} /> : <img {...imageProps} decoding="async" />)}
+      {seal && loaded && !failed && <img className={"rotating-seal"+(position?" seal-on-gift":" seal-on-photo")} alt="" src="/assets/images/branding/MT-Seal.svg" loading="lazy" decoding="async" style={position ? {
         left:(x-size*.012)*100/width+"%",top:(y-size*.012)*100/height+"%",width:size*1.024*100/width+"%"
-      }}/>}
+      } : undefined}/>}
     </span>
   </span>;
 }

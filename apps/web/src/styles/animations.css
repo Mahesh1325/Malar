@@ -102,6 +102,8 @@ dialog[open]::backdrop { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .count, .bag-feedback { animation: cart-confirm .27s var(--ease) both; }
+  .viewer-image { animation: image-reveal .2s ease-out both; }
   .brand-flower {
     animation: flower-turn 750ms var(--ease) 180ms both;
   }
@@ -117,6 +119,8 @@ dialog[open]::backdrop { opacity: 1; }
     animation: brand-turn 3.6s cubic-bezier(.3,.1,.25,1) 200ms both;
   }
 }
+@keyframes cart-confirm { from { opacity: .45; scale: .91; } to { opacity: 1; scale: 1; } }
+@keyframes image-reveal { from { opacity: .5; } to { opacity: 1; } }
 @keyframes flower-turn {
   from { transform: rotate(-360deg) scale(.18); }
   to { transform: rotate(0) scale(1); }

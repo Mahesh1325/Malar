@@ -1135,6 +1135,704 @@
         "/assets/images/gifts/bag/printed-gift-bags-90-01.jpg"
       ],
       "sample": false
+    },
+    {
+      "id": "normal-bouquet",
+      "collection": "bouquets",
+      "category": "floral",
+      "name": [
+        "Normal Bouquet",
+        "எளிய பூங்கொத்து"
+      ],
+      "description": [
+        "A simple floral gesture for thank-yous, visits and everyday celebrations.",
+        "நன்றி சொல்லவும், அன்புடன் சந்திக்கவும், சின்னச் சின்ன மகிழ்ச்சிகளைக் கொண்டாடவும் ஓர் எளிய பூங்கொத்து."
+      ],
+      "unit": [
+        "bouquet",
+        "பூங்கொத்து"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/normal-bouquet-01.webp",
+        "/assets/images/previews/normal-bouquet-02.webp"
+      ]
+    },
+    {
+      "id": "hand-bouquet",
+      "collection": "bouquets",
+      "category": "floral",
+      "name": [
+        "Hand Bouquet",
+        "கைப்பிடிப் பூங்கொத்து"
+      ],
+      "description": [
+        "A bouquet to present by hand for graduations, welcomes and special moments.",
+        "பட்டமளிப்பு, வரவேற்பு, சிறப்புத் தருணங்கள் என நேரில் கொடுத்து மகிழ ஒரு பூங்கொத்து."
+      ],
+      "unit": [
+        "bouquet",
+        "பூங்கொத்து"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/hand-bouquet-01.webp",
+        "/assets/images/previews/hand-bouquet-02.webp"
+      ]
+    },
+    {
+      "id": "basket-bouquet",
+      "collection": "bouquets",
+      "category": "floral",
+      "name": [
+        "Basket Bouquet",
+        "கூடைப் பூங்கொத்து"
+      ],
+      "description": [
+        "A basket arrangement to brighten a celebration or a thoughtful visit.",
+        "விழாவிற்கும் அன்பான சந்திப்பிற்கும் அழகு சேர்க்கும் பூக்கூடை."
+      ],
+      "unit": [
+        "bouquet",
+        "பூங்கொத்து"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/basket-bouquet-01.webp",
+        "/assets/images/previews/basket-bouquet-02.webp"
+      ]
+    },
+    {
+      "id": "fruit-bouquet",
+      "collection": "bouquets",
+      "category": "gifting",
+      "name": [
+        "Fruit Bouquet",
+        "பழப் பூங்கொத்து"
+      ],
+      "description": [
+        "A bouquet with a fruity twist for festive visits and shared celebrations.",
+        "பண்டிகைச் சந்திப்புகளிலும் குடும்ப விழாக்களிலும் பகிர்ந்து மகிழ ஒரு பழப் பூங்கொத்து."
+      ],
+      "unit": [
+        "bouquet",
+        "பூங்கொத்து"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/fruit-bouquet-01.webp",
+        "/assets/images/previews/fruit-bouquet-02.webp"
+      ]
+    },
+    {
+      "id": "chocolate-bouquet",
+      "collection": "bouquets",
+      "category": "gifting",
+      "name": [
+        "Chocolate Bouquet",
+        "சாக்லேட் பூங்கொத்து"
+      ],
+      "description": [
+        "A sweet bouquet for birthdays, congratulations or a little surprise.",
+        "பிறந்தநாள், வாழ்த்து, இனிய ஆச்சரியம் என எந்தத் தருணத்திற்கும் சாக்லேட் பூங்கொத்து."
+      ],
+      "unit": [
+        "bouquet",
+        "பூங்கொத்து"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/chocolate-bouquet-01.webp",
+        "/assets/images/previews/chocolate-bouquet-02.webp"
+      ]
+    },
+    {
+      "id": "earrings-bouquet",
+      "collection": "bouquets",
+      "category": "gifting",
+      "name": [
+        "Earrings Bouquet",
+        "காதணிப் பூங்கொத்து"
+      ],
+      "description": [
+        "A playful way to gift earrings and make opening the present part of the occasion.",
+        "காதணிகளை அழகாகப் பரிசளித்து, பரிசைப் பிரிக்கும் தருணத்தையும் சிறப்பாக்கும் பூங்கொத்து."
+      ],
+      "unit": [
+        "bouquet",
+        "பூங்கொத்து"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/earrings-bouquet-01.webp",
+        "/assets/images/previews/earrings-bouquet-02.webp"
+      ]
+    },
+    {
+      "id": "money-bouquet",
+      "collection": "bouquets",
+      "category": "gifting",
+      "name": [
+        "Money Bouquet",
+        "பணப் பூங்கொத்து"
+      ],
+      "description": [
+        "A creative way to present a cash gift for a milestone celebration.",
+        "வாழ்வின் முக்கியத் தருணங்களில் பணப் பரிசை அழகாக வழங்கும் பூங்கொத்து."
+      ],
+      "unit": [
+        "bouquet",
+        "பூங்கொத்து"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/money-bouquet-01.webp",
+        "/assets/images/previews/money-bouquet-02.webp"
+      ]
+    },
+    {
+      "id": "vip-bouquet",
+      "collection": "bouquets",
+      "category": "floral",
+      "name": [
+        "VIP Bouquet",
+        "விஐபி பூங்கொத்து"
+      ],
+      "description": [
+        "A statement bouquet for formal welcomes and milestone occasions.",
+        "மரியாதைமிக்க வரவேற்புகளுக்கும் சிறப்பு விழாக்களுக்கும் ஓர் எடுப்பான பூங்கொத்து."
+      ],
+      "unit": [
+        "bouquet",
+        "பூங்கொத்து"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/vip-bouquet-01.webp",
+        "/assets/images/previews/vip-bouquet-02.webp"
+      ]
+    },
+    {
+      "id": "mixed-flower-bouquet",
+      "collection": "bouquets",
+      "category": "floral",
+      "name": [
+        "Mixed Flower Bouquet",
+        "கலப்பு மலர்ப் பூங்கொத்து"
+      ],
+      "description": [
+        "A garden-inspired mix of blooms for a warm and cheerful gift.",
+        "தோட்டத்தின் அழகை நினைவூட்டும் பலவகை மலர்கள் சேர்ந்த அன்புப் பரிசு."
+      ],
+      "unit": [
+        "bouquet",
+        "பூங்கொத்து"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/mixed-flower-bouquet-01.webp",
+        "/assets/images/previews/mixed-flower-bouquet-02.webp"
+      ]
+    },
+    {
+      "id": "rose-bouquet",
+      "collection": "bouquets",
+      "category": "floral",
+      "name": [
+        "Rose Bouquet",
+        "ரோஜாப் பூங்கொத்து"
+      ],
+      "description": [
+        "A classic rose bouquet for anniversaries, affection and heartfelt thanks.",
+        "ஆண்டு விழா, அன்பு, மனமார்ந்த நன்றி என உணர்வுகளைச் சொல்லும் ரோஜாப் பூங்கொத்து."
+      ],
+      "unit": [
+        "bouquet",
+        "பூங்கொத்து"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/rose-bouquet-01.webp",
+        "/assets/images/previews/rose-bouquet-02.webp"
+      ]
+    },
+    {
+      "id": "gerbera-bouquet",
+      "collection": "bouquets",
+      "category": "floral",
+      "name": [
+        "Gerbera Bouquet",
+        "ஜெர்பரா பூங்கொத்து"
+      ],
+      "description": [
+        "Open, cheerful gerbera blooms for birthdays and bright beginnings.",
+        "பிறந்தநாளுக்கும் புதிய தொடக்கங்களுக்கும் மகிழ்ச்சி சேர்க்கும் ஜெர்பரா பூங்கொத்து."
+      ],
+      "unit": [
+        "bouquet",
+        "பூங்கொத்து"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/gerbera-bouquet-01.webp",
+        "/assets/images/previews/gerbera-bouquet-02.webp"
+      ]
+    },
+    {
+      "id": "vetiver-garland",
+      "collection": "garlands",
+      "category": "traditional",
+      "name": [
+        "Vetiver Garland",
+        "வெட்டிவேர் மாலை"
+      ],
+      "description": [
+        "An earthy vetiver garland for ceremonial welcomes and traditional gifting.",
+        "வரவேற்புக்கும் பாரம்பரியப் பரிசளிப்புக்கும் மணம் நிறைந்த வெட்டிவேர் மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/vetiver-garland-01.webp",
+        "/assets/images/previews/vetiver-garland-02.webp"
+      ]
+    },
+    {
+      "id": "rose-garland",
+      "collection": "garlands",
+      "category": "floral",
+      "name": [
+        "Rose Garland",
+        "ரோஜா மாலை"
+      ],
+      "description": [
+        "A classic rose garland for weddings, portraits and celebrations.",
+        "திருமணங்களுக்கும் விழாப் புகைப்படங்களுக்கும் அழகு தரும் ரோஜா மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/rose-garland-01.webp",
+        "/assets/images/previews/rose-garland-02.webp"
+      ]
+    },
+    {
+      "id": "rose-petal-garland",
+      "collection": "garlands",
+      "category": "floral",
+      "name": [
+        "Rose Petal Garland",
+        "ரோஜா இதழ் மாலை"
+      ],
+      "description": [
+        "A garland that lets the soft texture of rose petals take centre stage.",
+        "ரோஜா இதழ்களின் மென்மையான அழகை எடுத்துக்காட்டும் மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/rose-petal-garland-01.webp",
+        "/assets/images/previews/rose-petal-garland-02.webp"
+      ]
+    },
+    {
+      "id": "lotus-garland",
+      "collection": "garlands",
+      "category": "floral",
+      "name": [
+        "Lotus Garland",
+        "தாமரை மாலை"
+      ],
+      "description": [
+        "A graceful lotus garland for ceremonies and festive settings.",
+        "சடங்குகளுக்கும் விழாச் சூழல்களுக்கும் அழகு சேர்க்கும் தாமரை மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/lotus-garland-01.webp",
+        "/assets/images/previews/lotus-garland-02.webp"
+      ]
+    },
+    {
+      "id": "nandiyavattai-garland",
+      "collection": "garlands",
+      "category": "floral",
+      "name": [
+        "Nandiyavattai Garland",
+        "நந்தியாவட்டை மாலை"
+      ],
+      "description": [
+        "Delicate nandiyavattai flowers for a graceful ceremonial garland.",
+        "சடங்குகளுக்கு மென்மையான அழகு சேர்க்கும் நந்தியாவட்டைப் பூ மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/nandiyavattai-garland-01.webp",
+        "/assets/images/previews/nandiyavattai-garland-02.webp"
+      ]
+    },
+    {
+      "id": "sammangi-garland",
+      "collection": "garlands",
+      "category": "floral",
+      "name": [
+        "Sammangi Garland",
+        "சம்மங்கி மாலை"
+      ],
+      "description": [
+        "A sammangi garland that adds a familiar floral touch to special occasions.",
+        "சிறப்பு விழாக்களுக்கு இனிய மலர் மணம் சேர்க்கும் சம்மங்கி மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/sammangi-garland-01.webp",
+        "/assets/images/previews/sammangi-garland-02.webp"
+      ]
+    },
+    {
+      "id": "jasmine-garland",
+      "collection": "garlands",
+      "category": "floral",
+      "name": [
+        "Jasmine Garland",
+        "மல்லிகை மாலை"
+      ],
+      "description": [
+        "A timeless jasmine garland for weddings and family celebrations.",
+        "திருமணங்களுக்கும் குடும்ப விழாக்களுக்கும் அழகு சேர்க்கும் மல்லிகை மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/jasmine-garland-01.webp",
+        "/assets/images/previews/jasmine-garland-02.webp"
+      ]
+    },
+    {
+      "id": "pichi-garland",
+      "collection": "garlands",
+      "category": "floral",
+      "name": [
+        "Pichi Garland",
+        "பிச்சி மாலை"
+      ],
+      "description": [
+        "A delicate pichi flower garland for family functions and traditional occasions.",
+        "குடும்ப விழாக்களுக்கும் பாரம்பரிய நிகழ்வுகளுக்கும் மென்மையான பிச்சிப்பூ மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/pichi-garland-01.webp",
+        "/assets/images/previews/pichi-garland-02.webp"
+      ]
+    },
+    {
+      "id": "sandalwood-garland",
+      "collection": "garlands",
+      "category": "traditional",
+      "name": [
+        "Sandalwood Garland",
+        "சந்தன மாலை"
+      ],
+      "description": [
+        "A sandalwood garland for honoured guests and formal ceremonies.",
+        "சிறப்பு விருந்தினர்களை வரவேற்கவும் விழாக்களில் மரியாதை செலுத்தவும் சந்தன மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/sandalwood-garland-01.webp",
+        "/assets/images/previews/sandalwood-garland-02.webp"
+      ]
+    },
+    {
+      "id": "peacock-feather-garland",
+      "collection": "garlands",
+      "category": "traditional",
+      "name": [
+        "Peacock Feather Garland",
+        "மயிலிறகு மாலை"
+      ],
+      "description": [
+        "The natural colours of peacock feathers bring a festive touch to this garland.",
+        "மயிலிறகின் இயற்கை வண்ணங்கள் விழாவிற்கு அழகு சேர்க்கும் மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/peacock-feather-garland-01.webp",
+        "/assets/images/previews/peacock-feather-garland-02.webp"
+      ]
+    },
+    {
+      "id": "money-garland",
+      "collection": "garlands",
+      "category": "gifting",
+      "name": [
+        "Money Garland",
+        "பண மாலை"
+      ],
+      "description": [
+        "A celebratory way to present a cash gift and mark a milestone.",
+        "முக்கியத் தருணங்களைக் கொண்டாடவும் பணப் பரிசை வழங்கவும் ஒரு பண மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/money-garland-01.webp",
+        "/assets/images/previews/money-garland-02.webp"
+      ]
+    },
+    {
+      "id": "coin-garland",
+      "collection": "garlands",
+      "category": "gifting",
+      "name": [
+        "Coin Garland",
+        "நாணய மாலை"
+      ],
+      "description": [
+        "A coin garland for festive welcomes and memorable presentations.",
+        "விழா வரவேற்பையும் பரிசளிப்பையும் நினைவில் நிறுத்தும் நாணய மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/coin-garland-01.webp",
+        "/assets/images/previews/coin-garland-02.webp"
+      ]
+    },
+    {
+      "id": "cardamom-garland",
+      "collection": "garlands",
+      "category": "traditional",
+      "name": [
+        "Cardamom Garland",
+        "ஏலக்காய் மாலை"
+      ],
+      "description": [
+        "A fragrant cardamom garland for a traditional welcome or gift.",
+        "பாரம்பரிய வரவேற்புக்கும் அன்புப் பரிசுக்கும் மணம் வீசும் ஏலக்காய் மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/cardamom-garland-01.webp",
+        "/assets/images/previews/cardamom-garland-02.webp"
+      ]
+    },
+    {
+      "id": "cashew-garland",
+      "collection": "garlands",
+      "category": "gifting",
+      "name": [
+        "Cashew Garland",
+        "முந்திரி மாலை"
+      ],
+      "description": [
+        "A cashew garland with a playful twist for celebratory gifting.",
+        "விழாப் பரிசில் புதுமை சேர்க்கும் முந்திரி மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/cashew-garland-01.webp",
+        "/assets/images/previews/cashew-garland-02.webp"
+      ]
+    },
+    {
+      "id": "chocolate-garland",
+      "collection": "garlands",
+      "category": "gifting",
+      "name": [
+        "Chocolate Garland",
+        "சாக்லேட் மாலை"
+      ],
+      "description": [
+        "A sweet way to celebrate a birthday, achievement or happy surprise.",
+        "பிறந்தநாள், சாதனை, இனிய ஆச்சரியம் என அனைத்தையும் கொண்டாடும் சாக்லேட் மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/chocolate-garland-01.webp",
+        "/assets/images/previews/chocolate-garland-02.webp"
+      ]
+    },
+    {
+      "id": "colour-thread-garland",
+      "collection": "garlands",
+      "category": "traditional",
+      "name": [
+        "Colour Thread Garland",
+        "வண்ண நூல் மாலை"
+      ],
+      "description": [
+        "A cheerful thread garland that brings colour to festive occasions.",
+        "கொண்டாட்டங்களுக்கு வண்ணம் சேர்க்கும் நூல் மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/colour-thread-garland-01.webp",
+        "/assets/images/previews/colour-thread-garland-02.webp"
+      ]
+    },
+    {
+      "id": "vip-garland",
+      "collection": "garlands",
+      "category": "floral",
+      "name": [
+        "VIP Garland",
+        "விஐபி மாலை"
+      ],
+      "description": [
+        "A statement garland for distinguished guests, weddings and milestone ceremonies.",
+        "சிறப்பு விருந்தினர் வரவேற்பு, திருமணம், முக்கிய விழாக்களுக்கான எடுப்பான மாலை."
+      ],
+      "unit": [
+        "garland",
+        "மாலை"
+      ],
+      "price": null,
+      "images": [],
+      "sample": false,
+      "previewImages": [
+        "/assets/images/previews/vip-garland-01.webp",
+        "/assets/images/previews/vip-garland-02.webp"
+      ]
     }
-  ]
+  ],
+  "collectionCategories": {
+    "bouquets": {
+      "floral": [
+        "Flower bouquets",
+        "மலர்ப் பூங்கொத்துகள்"
+      ],
+      "gifting": [
+        "Gift bouquets",
+        "பரிசுப் பூங்கொத்துகள்"
+      ]
+    },
+    "garlands": {
+      "floral": [
+        "Flower garlands",
+        "பூ மாலைகள்"
+      ],
+      "traditional": [
+        "Traditional garlands",
+        "பாரம்பரிய மாலைகள்"
+      ],
+      "gifting": [
+        "Gift garlands",
+        "பரிசு மாலைகள்"
+      ]
+    }
+  }
 }

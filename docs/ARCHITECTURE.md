@@ -43,7 +43,7 @@ The Next.js project is the gift-first migration candidate. The root legacy files
       compose.yaml               # local PostgreSQL
       index.html                 # legacy deployment entry point (retained temporarily)
 
-The new image tree contains gifts by supplier category, branding (including the original loading and rotating seal SVGs), hero photos, petal artwork, and local fonts. Bouquets and Garlands have empty menu sections until real products and photos are supplied. Legacy flower samples are not exposed by the Next.js storefront or API. Asset copies are generated and excluded from Git; originals remain the source until the legacy site is retired. Do not publish the separate private photo-editing workspace.
+The image tree contains gifts by supplier category, generated bouquet and garland concepts, branding (including the original loading and rotating seal SVGs), hero photos, petal artwork, and local fonts. The storefront syncs referenced assets into its ignored `public/assets` directory before development and production builds.
 
 ## Local setup (PowerShell)
 
@@ -80,7 +80,7 @@ From the repository root, to connect the frontend to the API:
     Set-Content apps/web/.env.local 'MALAR_API_URL=http://localhost:3001/api'
     npm.cmd run dev:web
 
-The frontend fetches products on the server. An unavailable configured API fails visibly instead of silently displaying potentially stale prices. The seed creates missing products without overwriting existing database data. Prices are stored as paise in PostgreSQL and returned as rupees to the storefront. Unconfirmed gift prices are null and prevent checkout. No live credentials are committed.
+The frontend fetches products on the server. An unavailable configured API fails visibly instead of silently displaying potentially stale prices. The seed creates missing products without overwriting existing database data. Prices are stored as paise in PostgreSQL and returned as rupees to the storefront. Unconfirmed prices are null and prevent checkout. No live credentials are committed.
 
 ### Checks
 
@@ -91,21 +91,19 @@ The frontend fetches products on the server. An unavailable configured API fails
     npm.cmd run build:web
     npm.cmd run build:api
 
-Migration checks cover source catalogue count, stable IDs, photo files, translated fields, and TS/TSX syntax. They are not a substitute for full framework build, database migration, API requests, and browser regression tests.
+Migration checks cover collection counts, stable gift IDs, image files, distinct previews, translated fields, and TS/TSX syntax.
 
 ## Remaining work before cutover
 
-1. Run both builds and type checks.
-2. Run PostgreSQL, apply and verify the migration, seed, and exercise the API.
-3. Compare old/new storefronts at mobile and desktop widths; confirm bilingual search, sorting, gallery, favourites, bag persistence and keyboard-accessible dialogs. GSAP hero petals replace the old canvas; the original branded loading SVG and the rotating gift-photo seals are restored; wishlist burst/bag flight animation is not yet ported.
-4. Confirm gift prices, bouquet/garland inventory, photo publication rights and stock before exposing live shopping.
-5. Add customer/order/inventory modules, server-side quote validation, delivery and payment only when real requirements are decided.
-6. Decide hosting and deploy the new applications; retire the old static entry point only after sign-off.
+1. Review bouquet and garland concepts and supply or approve product photography. Confirm prices and availability before live shopping.
+2. Add customer, order and inventory workflows, delivery, and payment when requirements are decided.
+3. Decide hosting and deploy the new applications, then retire the static entry point after sign-off.
 
-## Gift-first requirement (2026-12-29)
+## Catalogue and product photos
 
-- Primary catalogue: 50 gift products, 68 original images.
-- Navigation: Home, Gifts, Bouquets, Garlands (desktop and mobile). The old flower-shop and daily-price menus and sample flower products are excluded.
-- Bouquets and Garlands return an empty collection until real listings arrive. PostgreSQL's collection enum supports both; existing flower rows are archived rather than deleted.
-- The original MT-Seal SVG overlays each already-branded image using the stored dimensions and seal position in packages/catalogue/seal-layout.json. The original photo bytes are unchanged. Reduced-motion preferences show the baked static logo instead.
+- The central `packages/catalogue/catalogue.json` supplies 50 gifts, 11 bouquets and 17 garlands for local previews and fresh seeds. Gift product IDs, data and 68 original photos are preserved.
+- Both `/api/products` and `/api/products/:id` expose the ordered, approved `images` array. The additional `previewImages` field is returned when concept assets exist. The storefront uses the concept gallery when the approved list is empty and labels the images in English or Tamil.
+- Add authorized local WebP or AVIF photos under `product-images/bouquets/` or `product-images/garlands/`. Use `/assets/images/bouquets/…` or `/assets/images/garlands/…` URLs in the catalogue, in the desired display order. For an existing database update the corresponding product’s `images` array after approval. Reseeding preserves existing rows, including photo order and prices.
+- `product-images/previews/` contains 56 generated WebP concepts, two per new product. The built-in image generation prompts specified square studio product photos, one named product per frame, warm daylight and neutral backgrounds. Alternate concepts use different arrangements and overhead or three-quarter angles. The remaining 224 gallery positions await additional images, and all concepts await shop approval.
+- The original MT-Seal SVG overlays the gift photos using the coordinates in `packages/catalogue/seal-layout.json` and is also applied to the new product photos. With reduced motion the gift photos show their baked seal and the new photos show the static seal.
 - The original Loading-Malar SVG is shown during route loading and as a brief first-session brand intro. The intro can be dismissed by input and is skipped for reduced motion.

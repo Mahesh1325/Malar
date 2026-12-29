@@ -9,13 +9,26 @@ export default function Hero({lang,onShop}:{lang:Language;onShop:()=>void}) {
   useEffect(() => {
     const mm=gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const section = root.current;
+      if (!section) return;
+      const petals: gsap.core.Tween[] = [];
       const ctx=gsap.context(() => {
         gsap.from("#intro > *",{opacity:0,y:12,duration:.65,stagger:.09,ease:"power2.out"});
         gsap.utils.toArray<HTMLElement>(".petal").forEach((petal,i) => {
-          gsap.fromTo(petal,{y:-35,rotation:0,opacity:0,x:0},{y:()=> (root.current?.clientHeight??500)+40,x:i%2?36:-26,rotation:i%2?210:-180,opacity:.65,duration:7+i%4,delay:i*.85,repeat:-1,ease:"none"});
+          petals.push(gsap.fromTo(petal,{y:-35,rotation:0,opacity:0,x:0},{y:()=> section.clientHeight+40,x:i%2?36:-26,rotation:i%2?210:-180,opacity:.65,duration:7+i%4,delay:i*.85,repeat:-1,ease:"none"}));
         });
-      },root);
-      return () => ctx.revert();
+      },section);
+      const observer = new IntersectionObserver(([entry]) => {
+        const paused = !entry.isIntersecting;
+        section.classList.toggle("hero-paused", paused);
+        petals.forEach(petal => petal.paused(paused));
+      });
+      observer.observe(section);
+      return () => {
+        observer.disconnect();
+        section.classList.remove("hero-paused");
+        ctx.revert();
+      };
     });
     return () => mm.revert();
   },[]);

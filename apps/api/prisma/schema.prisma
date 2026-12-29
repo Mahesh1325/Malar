@@ -26,6 +26,7 @@ model Product {
   unitTa         String
   pricePaise     Int?
   images         String[]
+  previewImages  String[]   @default([])
   sample         Boolean    @default(false)
   active         Boolean    @default(true)
   displayOrder   Int        @default(0)

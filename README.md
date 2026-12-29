@@ -25,4 +25,4 @@ See the [project audit](PROJECT_AUDIT.md) for the original storefront and asset 
 
 A parallel Next.js + TypeScript / Tailwind + GSAP / NestJS / PostgreSQL + Prisma implementation is under apps/. The existing static site remains active until cutover. See [migration architecture and setup](docs/ARCHITECTURE.md) for structure, API endpoints, setup, verification, and migration gaps.
 
-**Updated storefront scope:** Gifts are the main catalogue. Bouquets and Garlands are separate navigation collections awaiting confirmed content; sample loose-flower inventory and daily-price navigation are not part of the Next.js storefront. The original static preview remains unchanged.
+The Next.js catalogue includes 50 gifts, 11 bouquets and 17 garlands. The new collections include bilingual descriptions and labelled concept photography. Prices are on request until confirmed. See the [catalogue and photo workflow](docs/ARCHITECTURE.md#catalogue-and-product-photos).

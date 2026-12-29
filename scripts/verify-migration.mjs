@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir, access } from "node:fs/promises";
 import { join } from "node:path";
+import { createHash } from "node:crypto";
 import { transform } from "esbuild";
 const catalogue=JSON.parse(await readFile("packages/catalogue/catalogue.json","utf8"));
 const manifest=JSON.parse(await readFile("product-images/products.json","utf8"));
@@ -9,8 +10,8 @@ const gifts=catalogue.products.filter(p=>p.collection==="gifts");
 test("all legacy gifts and photos have stable IDs and intact paths",async()=>{
   assert.equal(gifts.length,50);
   assert.equal(gifts.flatMap(p=>p.images).length,68);
-  assert.equal(catalogue.products.length,50,"Only confirmed gift listings should be displayed");
-  assert.equal(new Set(catalogue.products.map(p=>p.id)).size,50);
+  assert.equal(catalogue.products.length,78);
+  assert.equal(new Set(catalogue.products.map(p=>p.id)).size,78);
   for(const p of gifts){
     const source=manifest.find(s=>"gift-"+s.id===p.id);
     assert.ok(source,p.id);
@@ -25,9 +26,30 @@ test("localizations and gift categories are valid",()=>{
     for(const translated of [p.name,p.description,p.unit]){
       assert.equal(translated.length,2);
       assert.ok(translated.every(value=>typeof value==="string"&&value.trim()));
+      assert.match(translated[1], /[\u0b80-\u0bff]/, p.id);
     }
     if(p.collection==="gifts")assert.ok(catalogue.giftCategories[p.category]);
-    else assert.fail("Unexpected sample product: "+p.id);
+    else assert.ok(catalogue.collectionCategories[p.collection]?.[p.category], p.id);
+  }
+});
+
+test("bouquets and garlands have ordered, distinct concept assets and no unconfirmed prices", async () => {
+  assert.equal(catalogue.products.filter(p => p.collection === "bouquets").length, 11);
+  assert.equal(catalogue.products.filter(p => p.collection === "garlands").length, 17);
+  const hashes = new Set();
+  for (const product of catalogue.products.filter(p => p.collection !== "gifts")) {
+    assert.equal(product.price, null, product.id);
+    assert.equal(product.sample, false, product.id);
+    assert.deepEqual(product.images, [], product.id);
+    const previews = product.previewImages ?? [];
+    assert.ok(previews.length >= 2 && previews.length <= 10, product.id);
+    for (const image of previews) {
+      assert.match(image, /\/previews\/[\w-]+-\d{2}\.webp$/);
+      const bytes = await readFile(join("apps/web/public", image.slice(1)));
+      const hash = createHash("sha256").update(bytes).digest("hex");
+      assert.ok(!hashes.has(hash), `Duplicate concept image: ${image}`);
+      hashes.add(hash);
+    }
   }
 });
 async function scan(root){

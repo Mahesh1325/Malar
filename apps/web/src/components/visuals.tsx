@@ -1,5 +1,5 @@
 import BrandedPhoto from "./branded-photo";
-import { localize, money, type Product, type Language } from "../features/catalogue/types";
+import { displayImages, localize, money, type Product, type Language } from "../features/catalogue/types";
 
 const paths = {
   menu: "M3 6h18M3 12h18M3 18h18",
@@ -10,7 +10,10 @@ const paths = {
   home: "M3 10 12 3l9 7v11h-6v-7H9v7H3Z",
   shop: "M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z",
   bouquet: "M12 7c-5-7-12 1-6 5l6 9 6-9c6-4-1-12-6-5Zm-6 5h12M12 21v-9",
-  garland: "M3 3v6a9 9 0 0 0 18 0V3M3 6h3m12 0h3M6 13l-2 2m14-2 2 2M9 17l-1 3m7-3 1 3"
+  garland: "M3 3v6a9 9 0 0 0 18 0V3M3 6h3m12 0h3M6 13l-2 2m14-2 2 2M9 17l-1 3m7-3 1 3",
+  previous: "m15 5-7 7 7 7", next: "m9 5 7 7-7 7",
+  expand: "M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5",
+  check: "m5 12 4 4L19 6"
 };
 export function Icon({name}: {name:keyof typeof paths}) {
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" strokeLinecap="round"><path d={paths[name]}/></svg>;
@@ -18,13 +21,17 @@ export function Icon({name}: {name:keyof typeof paths}) {
 export function Leaf() {
   return <svg aria-hidden="true" viewBox="0 0 48 26" fill="currentColor"><path d="M2 20Q22 19 43 7" fill="none" stroke="currentColor" strokeWidth="1.3"/><path d="M16 18Q13 9 4 10q4 7 12 8M27 14Q24 5 15 4q1 6 12 10M31 13Q33 2 46 3Q42 11 31 13M21 17Q26 25 36 20Q32 15 21 17"/></svg>;
 }
-export function Photo({product, lang, index=0, decorative=false}: {product:Product;lang:Language;index?:number;decorative?:boolean}) {
-  const name=localize(product.name,lang);
-  if(product.images.length) {
-    const src=product.images[index] ?? product.images[0];
-    return <BrandedPhoto key={src} src={src} alt={decorative?"":name}/>;
-  }
-  return <span className="photo photo-unavailable" role={decorative?undefined:"img"} aria-label={decorative?undefined:name}/>;
+export function Photo({product, lang, index=0, decorative=false, sizes="64px", seal=true, eager=false}: {
+  product:Product;lang:Language;index?:number;decorative?:boolean;sizes?:string;seal?:boolean;eager?:boolean;
+}) {
+  const images = displayImages(product);
+  const src = images[index];
+  const name = localize(product.name,lang);
+  if (src) return <BrandedPhoto key={src} src={src} alt={decorative ? "" : name} sizes={sizes} seal={seal} eager={eager}/>;
+  return <span className="photo photo-unavailable" aria-hidden={decorative}>
+    <Icon name={product.collection === "gifts" ? "shop" : product.collection === "bouquets" ? "bouquet" : "garland"}/>
+    {!decorative && <span>{lang === "ta" ? "படம் இல்லை" : "Photo unavailable"}</span>}
+  </span>;
 }
 export function priceLabel(product:Product,lang:Language,quantity=1) {
   return product.price === null ? (lang==="ta"?"விலையைக் கேட்கவும்":"Price on request") : money(product.price*quantity);
