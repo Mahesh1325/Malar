@@ -231,20 +231,27 @@
     });
   }, {threshold: .12});
   function watch(container, selector) {
-    let observed = [];
-    const update = () => {
-      observed.forEach(element => reveals.unobserve(element));
-      observed = [...container.querySelectorAll(selector)];
-      observed.forEach(element => reveals.observe(element));
-    };
-    update();
-    new MutationObserver(update).observe(container, {childList: true});
+    container.querySelectorAll(selector).forEach(element => reveals.observe(element));
+    new MutationObserver(records => {
+      for (const {addedNodes, removedNodes} of records) {
+        for (const node of removedNodes) {
+          if (node.nodeType !== Node.ELEMENT_NODE || container.contains(node)) continue;
+          if (node.matches(selector)) reveals.unobserve(node);
+          node.querySelectorAll(selector).forEach(element => reveals.unobserve(element));
+        }
+        for (const node of addedNodes) {
+          if (node.nodeType !== Node.ELEMENT_NODE || !container.contains(node)) continue;
+          if (node.matches(selector)) reveals.observe(node);
+          node.querySelectorAll(selector).forEach(element => reveals.observe(element));
+        }
+      }
+    }).observe(container, {childList: true});
   }
-  watch(document.querySelector('#shop'), '.card');
+  watch(document.querySelector('#product-grid'), '.card');
   watch(document.querySelector('#categories'), '.photo');
 
   function decorate(element, parent, x, y, size) {
-    element.className += ' motion-decoration';
+    element.classList.add('motion-decoration');
     element.setAttribute('aria-hidden', 'true');
     Object.assign(element.style, {
       left: x + 'px', top: y + 'px', width: size + 'px', height: size + 'px'

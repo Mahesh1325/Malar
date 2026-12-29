@@ -102,6 +102,9 @@ dialog[open]::backdrop { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .brand-flower {
+    animation: flower-turn 750ms var(--ease) 180ms both;
+  }
   .intro-pending .flower-mark, .confirmation-flower {
     animation: flower-turn 820ms cubic-bezier(.25,.55,.25,1) both;
   }

@@ -226,3 +226,54 @@ html:lang(ta) .eyebrow { letter-spacing: normal; }
   height: 100%;
   background: url("assets/images/seal-ring.svg") center / contain no-repeat;
 }
+
+.top .brand { display: inline-flex; align-items: center; gap: 8px; }
+.top .brand .brand-flower { width: 25px; height: 25px; }
+#categories { border-top: 1px solid var(--rule); }
+.gift-shop .heading { flex-wrap: wrap; }
+.gift-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.heading .gift-filter {
+  min-height: 44px;
+  padding: 7px 15px;
+  color: var(--wine);
+  background: #fff5f2;
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  text-decoration: none;
+  font-size: .87rem;
+}
+.heading .gift-filter[aria-pressed="true"] { color: white; background: var(--wine); border-color: var(--wine); }
+#catalogue-count { color: #765962; margin: -12px 0 17px; font-size: .87rem; }
+#catalogue-count:empty { display: none; }
+.gift-shop .card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rule);
+  border-radius: clamp(13px, 1.4vw, 22px);
+  background: #fffaf7;
+}
+.gift-shop .art { border-radius: inherit; }
+.gift-photo { background: #f6eee7; object-fit: contain; }
+.art .gift-photo { aspect-ratio: 4 / 5; }
+.gift-shop .card-copy { display: flex; flex: 1; flex-direction: column; padding: 12px 14px 14px; }
+.gift-shop .name { margin: 0 0 5px; overflow-wrap: anywhere; }
+.card-description { color: #765962; font-size: .87rem; line-height: 1.45; margin-bottom: 12px; }
+.gift-shop .price { margin-top: auto; font-size: .86rem; color: var(--wine); }
+.product-photo .gift-photo { aspect-ratio: 4 / 5; max-height: 48dvh; }
+.line .gift-photo { object-fit: cover; }
+.bag-line .grow { min-width: 0; overflow-wrap: anywhere; }
+.bag-line .counter { flex: none; }
+.inside .notice { margin-top: 14px; }
+.gallery { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.gallery .thumbnail { width: 54px; padding: 2px; border: 1px solid var(--rule); border-radius: 8px; }
+.gallery .thumbnail[aria-pressed="true"] { border: 2px solid var(--berry); padding: 1px; }
+.gallery img { border-radius: 5px; object-fit: cover; }
+.bag-flight.gift-photo { object-fit: cover; }
+
+@media (max-width: 680px) {
+  #catalogue-count { margin: -5px 0 13px; }
+  .gift-shop .card-copy { padding: 9px 9px 10px; }
+  .product-photo .gift-photo { max-height: 40dvh; }
+  .top .brand { gap: 4px; }
+  .top .brand .brand-flower { width: 18px; height: 18px; }
+}
