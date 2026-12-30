@@ -61,6 +61,12 @@ The apps have their own lockfiles; use npm ci for reproducible builds.
 
 Open http://localhost:3000. Without an API URL, the server reads the shared sample catalogue. This mode is a preview, not a real inventory service.
 
+### Deploy the storefront on Vercel
+
+For the Next.js storefront, set the Vercel project's **Root Directory** to `apps/web`. Enable **Include source files outside of the Root Directory in the Build Step** so the build can read the shared catalogue, asset sources, and sync script. Use the **Next.js** framework preset and turn off the **Output Directory** override. The app's `npm run build` runs the asset sync before `next build`.
+
+When the Vercel project uses the repository root, the root `vercel.json` publishes the legacy storefront from `dist`.
+
 ### Database and API
 
 Docker is optional: an existing PostgreSQL installation works with an appropriate connection string. For local Docker:
