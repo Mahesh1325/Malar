@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Frontend | Static HTML and Preact | Next.js App Router, React and strict TypeScript |
 | Styling | Custom responsive CSS | Tailwind CSS + retained Malar styling |
-| Motion | Canvas and Web Animations | GSAP for hero entrance/petals, CSS for transitions |
+| Motion | Canvas and Web Animations | GSAP for hero and card copy, CSS for crossfades, navigation and page-wide petals |
 | Backend | None | NestJS catalogue and health API |
 | Database | JSON and localStorage | PostgreSQL with Prisma schema, migration and seed |
 | Commerce | Browser-only demo | Browser bag and demo checkout, no live orders/payment |
@@ -80,7 +80,7 @@ From the repository root, to connect the frontend to the API:
     Set-Content apps/web/.env.local 'MALAR_API_URL=http://localhost:3001/api'
     npm.cmd run dev:web
 
-The frontend fetches products on the server. An unavailable configured API fails visibly instead of silently displaying potentially stale prices. The seed creates missing products without overwriting existing database data. Prices are stored as paise in PostgreSQL and returned as rupees to the storefront. Unconfirmed prices are null and prevent checkout. No live credentials are committed.
+The frontend fetches products on the server. An unavailable configured API fails visibly instead of silently displaying potentially stale prices. The seed creates missing products and upgrades the original bundled two-image concept galleries to five. Prices are stored as paise in PostgreSQL and returned as rupees to the storefront. Unconfirmed prices are null and prevent checkout. No live credentials are committed.
 
 ### Checks
 
@@ -103,7 +103,8 @@ Migration checks cover collection counts, stable gift IDs, image files, distinct
 
 - The central `packages/catalogue/catalogue.json` supplies 50 gifts, 11 bouquets and 17 garlands for local previews and fresh seeds. Gift product IDs, data and 68 original photos are preserved.
 - Both `/api/products` and `/api/products/:id` expose the ordered, approved `images` array. The additional `previewImages` field is returned when concept assets exist. The storefront uses the concept gallery when the approved list is empty and labels the images in English or Tamil.
-- Add authorized local WebP or AVIF photos under `product-images/bouquets/` or `product-images/garlands/`. Use `/assets/images/bouquets/…` or `/assets/images/garlands/…` URLs in the catalogue, in the desired display order. For an existing database update the corresponding product’s `images` array after approval. Reseeding preserves existing rows, including photo order and prices.
-- `product-images/previews/` contains 56 generated WebP concepts, two per new product. The built-in image generation prompts specified square studio product photos, one named product per frame, warm daylight and neutral backgrounds. Alternate concepts use different arrangements and overhead or three-quarter angles. The remaining 224 gallery positions await additional images, and all concepts await shop approval.
+- Add authorized local WebP or AVIF photos under `product-images/bouquets/` or `product-images/garlands/`. Use `/assets/images/bouquets/…` or `/assets/images/garlands/…` URLs in the catalogue, in the desired display order. For an existing database update the corresponding product’s `images` array after approval. `npm run db:seed` updates concept galleries that exactly match the original two bundled photos and preserves approved photos, confirmed prices and customized galleries.
+- `product-images/previews/` contains 140 concept WebPs, five per bouquet or garland. The built-in image generation prompts specified one named product per square studio frame, warm daylight, muted stone or fabric backgrounds, and different arrangements from overhead, front and three-quarter angles. The concepts await shop approval.
+- The Gifts hero retains the original photo. The Bouquets and Garlands slides use generated editorial photos saved under `assets/images/collections/` with separate panoramic and mobile crops. Prompts placed the featured arrangement on the right with a clear warm peach area for copy. The hero pauses offscreen, in a background tab and during hover or keyboard interaction. The carousel and ambient petals respect reduced-motion preference.
 - The original MT-Seal SVG overlays the gift photos using the coordinates in `packages/catalogue/seal-layout.json` and is also applied to the new product photos. With reduced motion the gift photos show their baked seal and the new photos show the static seal.
 - The original Loading-Malar SVG is shown during route loading and as a brief first-session brand intro. The intro can be dismissed by input and is skipped for reduced motion.

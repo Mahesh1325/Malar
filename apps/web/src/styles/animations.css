@@ -30,15 +30,12 @@
 .hero picture img { width: 100%; height: 100%; }
 .hero-enter picture { animation: bouquet-in var(--hero-motion) var(--ease) both; }
 .hero-enter picture img { transform: scale(1.025); }
-.hero-moving picture img { animation: breathe 20s ease-in-out infinite; }
-.hero-moving::after { animation: light-shift 14s ease-in-out infinite; }
 .hero-enter #intro > * { animation: headline-in var(--hero-motion) var(--ease) both; }
 .hero-enter #intro .eyebrow { animation-delay: 60ms; }
 .hero-enter #intro h1 { animation-delay: 105ms; }
 .hero-enter #intro p { animation-delay: 165ms; }
 .hero-enter #intro .primary { animation-delay: 225ms; }
 .hero-enter #intro .primary:focus-visible { animation: none; }
-.hero-paused picture img, .hero-paused::after { animation-play-state: paused; }
 
 .hero.is-loading::before {
   position: absolute;
@@ -88,8 +85,6 @@ dialog[open]::backdrop { opacity: 1; }
   from { opacity: .7; translate: 0 10px; }
   to { opacity: 1; translate: none; }
 }
-@keyframes breathe { 0%, 100% { transform: scale(1.025); } 50% { transform: scale(1.055); } }
-@keyframes light-shift { 0%, 100% { opacity: 1; } 50% { opacity: .86; } }
 
 @media (max-width: 680px) {
   dialog { translate: 0 45px; }
@@ -149,3 +144,33 @@ dialog[open]::backdrop { opacity: 1; }
 }
 @keyframes malar-intro-exit { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion:reduce) { .brand-intro { display: none; } }
+
+.petal-breeze { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .petal-breeze {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .breeze-petal {
+    position: absolute;
+    top: -24px;
+    opacity: 0;
+    animation: petal-drift var(--petal-time) var(--petal-delay) linear infinite;
+  }
+  body:has(dialog[open]) .breeze-petal { animation-play-state: paused; }
+}
+@media (max-width: 680px) {
+  .breeze-petal:nth-child(n+6) { display: none; }
+}
+@keyframes petal-drift {
+  0% { transform: translate3d(0, -5vh, 0) rotate(-28deg); opacity: 0; }
+  15% { opacity: .40; }
+  38% { transform: translate3d(calc(var(--petal-drift) * .34), 36vh, 0) rotate(42deg); }
+  68% { transform: translate3d(calc(var(--petal-drift) * .82), 69vh, 0) rotate(116deg); }
+  82% { opacity: .37; }
+  100% { transform: translate3d(var(--petal-drift), 108vh, 0) rotate(190deg); opacity: 0; }
+}

@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, type CSSProperties } from "react";
 import Hero from "@/components/hero";
 import Dialog from "@/components/dialog";
 import { Icon, Photo, priceLabel } from "@/components/visuals";
@@ -19,6 +19,7 @@ export default function Storefront({catalogue}:{catalogue:Catalogue}) {
   const t=(en:string,ta:string)=>lang==="ta"?ta:en;
   const name=(p:Product)=>localize(p.name,lang);
   const [filter,setFilter]=useState<Filter>({collection:"gifts"});
+  const [scrolled,setScrolled]=useState(false);
   const [panel,setPanel]=useState<Panel>(null);
   const [active,setActive]=useState<Product|null>(null);
   const [quantity,setQuantity]=useState(1);
@@ -31,6 +32,12 @@ export default function Storefront({catalogue}:{catalogue:Catalogue}) {
   const [receipt,setReceipt]=useState("");
   const timer=useRef<ReturnType<typeof setTimeout>|null>(null);
   useEffect(()=>()=>{if(timer.current)clearTimeout(timer.current);},[]);
+  useEffect(() => {
+    const syncScroll = () => setScrolled(window.scrollY > 24);
+    syncScroll();
+    window.addEventListener("scroll", syncScroll, {passive:true});
+    return () => window.removeEventListener("scroll", syncScroll);
+  }, []);
   const byId=new Map(products.map(p=>[p.id,p]));
   const entries=Object.entries(bag).flatMap(([id,qty])=>{const product=byId.get(id);return product?[{product,qty}]:[];});
   const subtotal=entries.reduce((total,{product,qty})=>total+(product.price??0)*qty,0);
@@ -58,18 +65,22 @@ export default function Storefront({catalogue}:{catalogue:Catalogue}) {
   const counter=(qty:number,change:(delta:number)=>void)=><div className="counter"><button className="icon" aria-label={t("Decrease","குறைக்க")} onClick={()=>change(-1)}><Icon name="minus"/></button><span aria-live="polite">{qty}</span><button className="icon" aria-label={t("Increase","சேர்க்க")} onClick={()=>change(1)}><Icon name="plus"/></button></div>;
   const collectionLabels={gifts:t("Gifts","பரிசுகள்"),bouquets:t("Bouquets","பூங்கொத்துகள்"),garlands:t("Garlands","மாலைகள்")};
   const dockLabels={...collectionLabels,bouquets:t("Bouquets","பூங்கொத்து"),garlands:t("Garlands","மாலை")};
-  const nav=[{name:t("Home","முகப்பு"),act:()=>navigate({collection:"gifts"},true),collection:undefined},...collectionNames.map(collection=>({name:collectionLabels[collection],act:()=>navigate({collection}),collection}))];
+  const nav=[{name:t("Home","முகப்பு"),act:()=>navigate({collection:"gifts"},true)},...collectionNames.map(collection=>({name:collectionLabels[collection],act:()=>navigate({collection})}))];
+  const navIndex = scrolled ? 1 + collectionNames.indexOf(filter.collection) : 0;
   const allLabel = {gifts:t("All gifts","அனைத்துப் பரிசுகள்"),bouquets:t("All bouquets","அனைத்துப் பூங்கொத்துகள்"),garlands:t("All garlands","அனைத்து மாலைகள்")};
   const title=panel==="detail"&&active?name(active):({search:t("Find products","பொருட்களைத் தேடுக"),saved:t("Saved products","விருப்பப் பொருட்கள்"),bag:t("Your bag","உங்கள் கூடை"),menu:t("Menu","பட்டியல்"),checkout:t("Checkout preview","முன்னோட்டம்"),done:t("Demo complete","மாதிரி முடிந்தது"),detail:""}[panel??"detail"]);
   const fee=fulfil==="delivery"?50:0;
   return <>
-    <header><div className="wrap top">
+    <header className="site-header" data-scrolled={scrolled}><div className="wrap top">
       <button className="icon mobile" aria-label={t("Menu","பட்டியல்")} onClick={()=>open("menu")}><Icon name="menu"/></button>
       <a href="#" className="brand" onClick={e=>{e.preventDefault();navigate({collection:"gifts"},true);}}><img className="brand-flower" src="/assets/images/branding/bloom.svg" alt="" width="25" height="25"/><img className="brand-wordmark" src="/assets/images/branding/malar.svg" alt="Malar Traders" width="148" height="74"/></a>
-      <nav aria-label={t("Main navigation","வழிசெலுத்தல்")}>{nav.map(n=><button key={n.name} aria-pressed={n.collection ? filter.collection === n.collection : undefined} onClick={n.act}>{n.name}</button>)}</nav>
+      <nav className="site-nav" aria-label={t("Main navigation","வழிசெலுத்தல்")} style={{"--nav-index":navIndex} as CSSProperties}>
+        <span className="nav-indicator" aria-hidden="true"/>
+        {nav.map((n,index)=><button key={n.name} aria-pressed={navIndex===index} onClick={n.act}>{n.name}</button>)}
+      </nav>
       <div className="actions"><button className="lang" onClick={toggleLanguage} lang={lang === "en" ? "ta" : "en"}>{t("தமிழ்","English")}</button><button className="icon" aria-label={t("Search","தேடுக")} onClick={()=>open("search")}><Icon name="search"/></button><button className={"icon fav "+(saved.length?"loved":"")} aria-label={t("Wishlist","விருப்பங்கள்")} onClick={()=>open("saved")}><Icon name="heart"/></button><button className="icon" aria-label={t("Shopping bag","கூடை")+" "+count} onClick={()=>open("bag")}><Icon name="bag"/>{count>0&&<span key={count} className="count">{count}</span>}</button></div>
     </div></header>
-    <main><Hero lang={lang} onShop={()=>navigate({collection:"gifts"})}/>
+    <main><Hero lang={lang} onShop={collection=>navigate({collection})}/>
       <section id="shop" className="wrap" aria-labelledby="catalogue-title">
         <div className="collection-switch" role="group" aria-label={t("Collections","தொகுப்புகள்")}>
           {collectionNames.map(collection => <button key={collection} aria-pressed={filter.collection === collection} onClick={() => setFilter({collection})}>{collectionLabels[collection]}</button>)}
@@ -86,11 +97,11 @@ export default function Storefront({catalogue}:{catalogue:Catalogue}) {
     </main>
     <footer><div className="wrap"><a href="#"><img src="/assets/images/branding/malar.svg" alt="Malar Traders" width="148" height="74"/></a><span>{t("Malar Traders · Gifts, bouquets & garlands","மலர் டிரேடர்ஸ் · பரிசுகள், பூங்கொத்துகள் மற்றும் மாலைகள்")}</span></div></footer>
     <nav id="dock" aria-label={t("Shop navigation","கடை வழிசெலுத்தல்")}>
-      <button onClick={()=>navigate({collection:"gifts"},true)}><Icon name="home"/>{t("Home","முகப்பு")}</button>
-      {collectionNames.map(collection => <button key={collection} aria-pressed={filter.collection === collection} onClick={()=>navigate({collection})}><Icon name={collection === "gifts" ? "shop" : collection === "bouquets" ? "bouquet" : "garland"}/>{dockLabels[collection]}</button>)}
+      <button aria-pressed={navIndex===0} onClick={()=>navigate({collection:"gifts"},true)}><Icon name="home"/>{t("Home","முகப்பு")}</button>
+      {collectionNames.map((collection,index) => <button key={collection} aria-pressed={navIndex===index+1} onClick={()=>navigate({collection})}><Icon name={collection === "gifts" ? "shop" : collection === "bouquets" ? "bouquet" : "garland"}/>{dockLabels[collection]}</button>)}
       <button onClick={()=>open("saved")}><Icon name="heart"/>{t("Saved","விருப்பம்")}</button><button onClick={()=>open("bag")}><Icon name="bag"/>{t("Bag","கூடை")}{count>0&&<span key={count} className="count">{count}</span>}</button>
     </nav>
-    {panel&&<Dialog title={title} closeLabel={t("Close","மூடுக")} onClose={()=>setPanel(null)}>
+    {panel&&<Dialog title={title} closeLabel={t("Close","மூடுக")} className={panel === "detail" ? "product-panel" : undefined} onClose={()=>setPanel(null)}>
       {panel==="menu"&&<>{nav.map(n=><button key={n.name} className="line" onClick={n.act}>{n.name}</button>)}{button(t("Wishlist","விருப்பங்கள்"),()=>open("saved"))}{button(t("தமிழ்","English"),toggleLanguage)}</>}
       {panel==="search"&&<><input type="search" autoFocus placeholder={t("Try gift bag, rose or jasmine","பரிசுப் பை, ரோஜா அல்லது மல்லிகை")} aria-label={t("Search","தேடுக")} value={query} onChange={e=>setQuery(e.target.value)}/><div className="mt-3">{rows(results)}</div>{!results.length&&<p role="status">{t("No products found.","பொருட்கள் இல்லை.")}</p>}</>}
       {panel==="saved"&&(savedProducts.length?rows(savedProducts):<p>{t("Tap a heart to save a product.","பொருளைச் சேமிக்க இதயத்தைத் தொடவும்.")}</p>)}

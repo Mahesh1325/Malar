@@ -11,6 +11,7 @@ async function copy(source,destination) {
 await copy("assets/fonts","fonts");
 await copy("assets/petals","petals");
 for(const name of ["bouquet-1440.webp","bouquet.webp","mobile-480.webp","mobile-780.webp","mobile.webp"]) await copy("assets/images/"+name,"images/hero/"+name);
+await copy("assets/images/collections","images/hero");
 await copy("assets/images/flowers.webp","images/flowers/flowers.webp");
 await copy("assets/images/mt-icon.svg","icons/mt-icon.svg");
 for(const name of ["mt.svg","seal-ring.svg","MT-Seal.svg","Loading-Malar.svg"])await copy("assets/images/"+name,"images/branding/"+name);

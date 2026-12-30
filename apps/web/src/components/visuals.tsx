@@ -12,6 +12,7 @@ const paths = {
   bouquet: "M12 7c-5-7-12 1-6 5l6 9 6-9c6-4-1-12-6-5Zm-6 5h12M12 21v-9",
   garland: "M3 3v6a9 9 0 0 0 18 0V3M3 6h3m12 0h3M6 13l-2 2m14-2 2 2M9 17l-1 3m7-3 1 3",
   previous: "m15 5-7 7 7 7", next: "m9 5 7 7-7 7",
+  play: "M8 5l12 7-12 7Z", pause: "M9 5v14m6-14v14",
   expand: "M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5",
   check: "m5 12 4 4L19 6"
 };

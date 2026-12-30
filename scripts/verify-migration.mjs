@@ -42,7 +42,7 @@ test("bouquets and garlands have ordered, distinct concept assets and no unconfi
     assert.equal(product.sample, false, product.id);
     assert.deepEqual(product.images, [], product.id);
     const previews = product.previewImages ?? [];
-    assert.ok(previews.length >= 2 && previews.length <= 10, product.id);
+    assert.deepEqual(previews, [1,2,3,4,5].map(position => `/assets/images/previews/${product.id}-0${position}.webp`), product.id);
     for (const image of previews) {
       assert.match(image, /\/previews\/[\w-]+-\d{2}\.webp$/);
       const bytes = await readFile(join("apps/web/public", image.slice(1)));
